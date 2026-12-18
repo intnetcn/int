@@ -24,7 +24,7 @@ $CFG = array(
     'session_ttl'    => 604800,  // 登录态有效期（秒，7 天）
     'api_limit'      => 1000,    // API 一次最多返回条数
     // password_hash 生成的哈希；为空则禁止登录。改密码后把新哈希粘到这里
-    'admin_pwd_hash' => '$2y$10$OFfxihnKBwwcWDJL4QhileDJNXdVGfyCA8rs7BsOh3BTwQyyU8gee',
+    'admin_pwd_hash' => '$2y$10$juoRL4tVGvYWaxR72sItku7KuZwFlI8i7CIxdZPbMihZfjogUFQlS',
     'data_dir'       => __DIR__ . '/data',
 );
 
