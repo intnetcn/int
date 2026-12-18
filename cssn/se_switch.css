@@ -1,0 +1,33 @@
+@charset "utf-8";
+/* Search engine switcher: Bing / 360 / Toutiao / Baidu / Sogou / Google / Yandex */
+/* 去掉频道标签行后，搜索框顶到容器最上方（首页容器同步收紧） */
+#sgse_fdiv{top:0}
+#sgse_icon{width:104px;height:35px;float:left;display:flex;align-items:center;cursor:pointer;position:relative;z-index:130;padding-left:6px;box-sizing:border-box;font-size:13px;color:#3f3f3f;white-space:nowrap;line-height:35px}
+#sgse_icon img{width:18px;height:18px;border:0;display:block;margin-right:5px}
+#sgse_icon em{font-style:normal;font-size:13px;color:#3f3f3f;max-width:58px;overflow:hidden}
+#sgse_icon::after{content:"";display:block;width:0;height:0;margin-left:4px;border-left:4px solid transparent;border-right:4px solid transparent;border-top:5px solid #8e8e8e}
+#sgse_seli{width:auto;height:35px;display:flex;align-items:center;float:none;background:none}
+#sgse_arrow{display:none}
+#sgse_menu{width:132px;background:#fff;border:1px solid #9ecdf7;position:absolute;top:50px;left:0;z-index:2000;display:none;padding:4px 0;margin:0;list-style:none;box-shadow:0 4px 10px rgba(0,0,0,.14);text-align:left}
+#sgse_menu li{display:flex;align-items:center;float:none;width:auto;height:28px;line-height:28px;margin:0;padding:0 10px;border:0;cursor:pointer;font-size:13px;color:#333}
+#sgse_menu li:hover{background:#f0f7ff}
+#sgse_menu li.on{background:#e8f4ff;color:#125297;font-weight:bold}
+#sgse_menu li img{width:16px;height:16px;border:0;margin-right:6px;flex:none}
+#sgse_menu li span{flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+
+/* 输入框左侧的当前引擎图标 */
+#sgse_qb{display:flex;align-items:center;padding:0 0 0 8px;box-sizing:border-box}
+#se_qicon{flex:0 0 auto;display:flex;align-items:center;justify-content:center;width:20px;height:20px;margin-right:6px;cursor:pointer}
+#se_qicon img{width:18px;height:18px;display:block;border:0}
+#sgse_kw{flex:1 1 auto!important;width:auto!important;min-width:0;padding:0 8px 0 2px!important}
+
+/* 搜索条：整块在 LOGO 与天气之间居中，输入框右侧与引擎标签条最后一项（Yandex）右缘对齐
+   容器宽度由 se_switch.js 按标签条实际宽度写入内联 width，这里只保证拆分与居中 */
+/* 搜索条：整块在 LOGO 与天气之间居中；输入框与按钮的右缘跟随引擎标签条最后一项（Yandex）右缘
+   纯 CSS 保底：纵向 flex + width:max-content，容器宽度自动等于标签条宽度，不依赖 JS
+   se_switch.js 可用时再进一步把按钮宽度也对齐到 Yandex 项宽度 */
+@media (min-width:901px){
+#sgse_fdiv{display:flex!important;flex-direction:column!important;align-items:stretch!important;width:max-content!important;max-width:100%!important;margin:0 auto!important}
+#se_tabs{align-self:flex-start!important;flex:0 0 auto!important;width:auto!important;max-width:100%!important;margin:0!important}
+#sgse_f{flex:0 0 auto!important;width:auto!important;min-width:0!important;margin:0!important}
+}

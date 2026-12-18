@@ -1,0 +1,227 @@
+body, ol, ul, h2, h3, form, td, th, dl, dt, dd {
+	list-style:none;
+	margin:0;
+	padding:0;
+}
+body {
+	font: 12px/normal arial;
+	word-break: break-all;
+	word-wrap: break-word;
+	background:#D8E8F6 url(../images/tbodybg.jpg) repeat-x center top;
+}
+a {
+	color: #000;
+	text-decoration:none;
+}
+a:hover {
+	color:#F46A0E !important;
+	text-decoration:underline;
+}
+img {
+	border: none;
+}
+#wrapper {
+	width:980px;
+	margin:auto;
+}
+#uppertext {
+	height:19px;
+	color:#151515;
+	text-align:right;
+}
+#header {
+	height:73px;
+	margin-top:10px;
+	position:relative;
+}
+.logo {
+	float:left;
+}
+.topnav {
+	position:absolute;
+	height:26px;
+	left:169px;
+	top:0;
+	font-size:14px;
+	z-index:2;
+}
+.topnav li {
+	float:left;
+	width:73px;
+	height:26px;
+	line-height:26px;
+	text-align:center;
+	margin-right:7px;
+}
+.topnav li.cur {
+	background:#F7E6D8;
+	font-weight:bold;
+	color:#F46A0E;
+}
+.topnav li.cur a {
+	color:#F46A0E;
+}
+.topnav a {
+	display:block;
+	height:26px;
+}
+.searchbox {
+	position:absolute;
+	width:432px;
+	height:36px;
+	left:165px;
+	top:25px;
+	z-index:1;
+	background:#fff;border:1px solid #F0A86A;box-sizing:border-box;
+}
+.query {
+	width:330px;
+	height:26px;
+	line-height:26px;
+	font-size:14px;
+	float:left;
+	margin:5px 0 0 5px;
+	padding:0 0 0 26px;
+	border:0;
+	color:#ccc;
+	background:#fff;
+}
+.qbtn {
+	width:67px;
+	height:28px;
+	float:left;
+	margin-top:4px;
+	font-size:14px;
+	color:#fff;
+	font-weight:bold;
+	background:#F46A0E;
+	border:0;
+}
+.crumbnav {
+	color:#666;
+	height:19px;
+}
+.crumbnav a {
+	color:#666;
+	font-weight:bold;
+}
+.mainnav {
+	height:23px;
+	border-bottom:5px solid #F46A0E;
+	margin-bottom:14px;
+}
+.mainnav li {
+	float:left;
+	text-align:center;
+	font-weight:bold;
+	width:122px;
+	line-height:23px;
+	font-size:14px;
+	margin-right:24px;
+}
+.mainnav li a {
+	color:#F46A0E;
+	display:block;
+	height:23px;
+}
+.mainnav li.cur {
+	background:#F46A0E;
+}
+.mainnav li.cur a {
+	color:#fff !important;
+}
+.shareto {
+	float:right;
+	padding-top:2px;
+}
+.shareto img {
+	vertical-align: text-bottom;
+}
+#main {
+	width:700px;
+	float:left;
+}
+#footer {
+	text-align:center;
+	color:#579BDE;
+	padding:17px 0;
+	clear:both;
+}
+#footer a {
+	color:#579BDE;
+}
+.title1 {
+	height:23px;
+	line-height:23px;
+	background:#FFF6F0;
+	border-bottom:1px solid #E2E2E2;
+	padding:0 11px;
+	font-size:12px;
+	color:#F46A0E;
+}
+.title2 {
+	font-size:12px;
+	margin:0 10px;
+	padding:16px 0 7px 11px;
+	background:none;
+	color:#8E8D8D;
+}
+.title2 a {
+	color:#8E8D8D;
+}
+.price {
+	color:#F46A0E;
+}
+.sex td.cur {
+	border-bottom-color:#fff;
+	background-color:#fff;
+}
+.navtable {
+	border:1px solid #C8C8C8;
+	margin-bottom:10px;
+	background-color:#F2F2F2;
+	font-size:14px;
+	line-height:19px;
+	width:100%;
+}
+.navtable td {
+	padding:5px 0;
+	text-indent:25px;
+	width:20%;
+	background-color:#fff;
+}
+.navtable th, .navtable2 th, .title3 {
+	height:20px;
+	line-height:20px;
+	background-color:#F0F0F0;
+	color:#F46A0E;
+	text-align:left;
+	text-indent:25px;
+	font-size:12px;
+}
+.navtable2 {
+	text-align:center;
+	width:100%;
+	border:1px solid #C8C8C8;
+	background-color:#fff;
+}
+.navtable2 td {
+	border-top:13px solid #fff;
+	border-bottom:13px solid #fff;
+}
+.navtable2 img {
+	border:1px solid #ddd;
+}
+.title4 {
+	background:#F46A0E;
+	height:20px;
+	border-bottom:1px solid #F46A0E;
+	padding-left:10px;
+	font-size:12px;
+	font-weight:bold;
+	color:#fff;
+	line-height:20px;
+}
+.shopcate .hl th, .shopcate .hl td {
+	background-color:#FDF5EE;
+}

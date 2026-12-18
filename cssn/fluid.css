@@ -1,0 +1,100 @@
+@charset "utf-8";
+/* ===== 首页自适应排版：宽度随窗口伸缩（最小 960 / 最大 1400） ===== */
+#upperct,#header,#main{width:96%;max-width:1400px;min-width:920px;margin-left:auto;margin-right:auto}
+#header{height:76px}
+#maintop,#mainbo{width:100%}
+.right{width:calc(100% - 242px)}
+#hotsites,#hotandins,#favorite{width:auto}
+#right_1 #hotsites{width:auto;height:auto}
+#right_1 #hotsites table td{padding-right:2px}
+#hotsite,#hotsite3,#hotsitearea1{width:auto}
+#hotsites table{width:100%}
+#hotsites table td{width:auto}
+#cool,.catelist,.center,#center_9,#toolslist,.toolslist,#relinks{width:auto}
+.tls_ct{width:calc(100% - 140px)}
+#footer{width:96%}
+/* 名站导航顶部便民服务条 */
+#quickbar{height:28px;line-height:28px;padding:0 10px;background:#f5f9fd;border-bottom:1px solid #dbe8f3;font-size:12px;color:#8a949c;white-space:nowrap;overflow:hidden;box-sizing:border-box}
+#quickbar{position:relative;padding-right:110px}
+#qh_sethome{position:absolute;right:8px;top:4px;height:20px;line-height:18px;padding:0 10px;border:1px solid #cfe0ef;border-radius:10px;background:#fff;color:#125297;font-size:12px;text-decoration:none;box-sizing:border-box}
+#qh_sethome:hover{background:#e8f1fa;color:#ff6600;border-color:#b9d4ea}
+#qhtoast{position:fixed;left:50%;top:16%;transform:translateX(-50%);background:rgba(0,0,0,.78);color:#fff;font-size:13px;line-height:1.5;padding:9px 16px;border-radius:4px;z-index:99999;max-width:520px;text-align:center;opacity:0;transition:opacity .25s;pointer-events:none}
+html{scroll-behavior:smooth}
+#urlcate ul{scroll-margin-top:8px}
+#quickbar a{font-size:13px}
+#quickbar b{color:#125297;font-weight:bold;margin-right:4px}
+#quickbar a{color:#4a4a4a;padding:2px 6px;border-radius:9px;text-decoration:none}
+#quickbar a:hover{background:#e8f1fa;color:#ff6600}
+#quickbar i{color:#ccd8e3;font-style:normal;margin:0 2px}
+/* 分类直达：8 列等分，窄屏也不换行 */
+#cool .catelist{width:100%;padding-left:0;box-sizing:border-box}
+#cool .catelist li{width:12.5%;box-sizing:border-box}
+#cool .catelist .catelitl{width:12.5%}
+#cool .catelist .catemore{width:11.5%;overflow:visible}
+
+/* ===== 表头：LOGO 在左，天气贴在右上，搜索区夹在两者中间 ===== */
+#weathermain{width:328px;height:76px;float:right;overflow:hidden;padding:0;margin:0}
+#weathermain #weatherIframe{display:block;width:328px;height:50px;margin:8px 0 0 0;border:0 none;padding:0}
+
+/* 搜索区：绝对定位在 logo 与天气之间 */
+#logo{margin-left:60px}#logo,#logo .logo{width:108px}
+#sgse_main{position:absolute;left:196px;right:340px;top:4px;width:auto;height:66px;margin:0;padding:0;
+           box-sizing:border-box;min-width:0;overflow:visible}
+#sgse_fdiv{position:relative;left:0px;right:auto;top:0px;width:100%;max-width:100%;height:auto;margin:0 auto;
+           background:none;border:0 none;box-sizing:border-box;
+           display:flex;flex-wrap:wrap;align-items:flex-start}
+#sgse_icon,#sgse_menu{display:none!important}
+#se_brand{display:none!important}
+
+/* 引擎标签条：白底无灰条，选中项整块绿底白字，末尾「更多」下拉 */
+#se_tabs{margin:0;padding:0;list-style:none;height:30px;display:flex;flex-wrap:nowrap;align-items:stretch;
+         gap:0px;overflow:visible;min-width:0;flex:0 0 100%;background:transparent;border-radius:0}
+#se_tabs li{display:flex;align-items:center;height:30px;padding:0 8px;font-size:13px;color:#3f3f3f;cursor:pointer;
+            border-radius:0;background:transparent;white-space:nowrap;line-height:30px;flex:0 0 auto;position:relative}
+#se_tabs li:first-child{padding-left:0}
+#se_tabs li:hover{background:#eef6e8}
+#se_tabs li img{width:16px;height:16px;margin-right:4px;display:block;border:0;flex:none}
+#se_tabs li.on{background:#3aa400;color:#fff;border-radius:2px}
+#se_tabs li.on:hover{background:#3aa400}
+#se_tabs li.more span{color:inherit}
+#se_tabs li.on.more{color:#fff}
+#se_tabs li.more i.car{display:block;width:0;height:0;margin-left:5px;border-left:4px solid transparent;
+                       border-right:4px solid transparent;border-top:5px solid #8e8e8e}
+#se_tabs li.on.more i.car{border-top-color:#fff}
+#se_more{display:none;position:absolute;top:64px;right:0;left:auto;z-index:2000;min-width:104px;margin:0;
+         padding:4px 0;list-style:none;background:#fff;border:1px solid #cfcfcf;
+         box-shadow:0 3px 8px rgba(0,0,0,.15);border-radius:0}
+#se_more li{display:block;float:none;height:28px;line-height:28px;padding:0 14px;font-size:13px;
+            color:#3f3f3f;background:none!important;border-radius:0;white-space:nowrap}
+#se_more li:hover{background:#eef6e8!important;color:#2f8b00}
+#se_more li.on{color:#3aa400;font-weight:bold}
+
+/* 输入框 + 搜索按钮 */
+#sgse_f{display:flex;flex:1 1 auto;height:34px;margin:0;padding:0;min-width:0;align-items:stretch}
+#sgse_qb{flex:1 1 auto;width:auto;min-width:0;height:34px;border:1px solid #c6c6c6;background:#fff;
+         box-shadow:none;box-sizing:border-box;border-radius:0;float:none;position:relative}
+#sgse_kw{width:100%;height:32px;line-height:32px;font-size:14px;color:#333;padding:0 10px;margin:0;
+         border:0 none;background:transparent;box-sizing:border-box;outline:none}
+#sgse_btn{flex:0 0 108px;display:block!important;height:34px;padding:0;margin:0;float:none;box-sizing:border-box}
+#sgse_sb{width:108px;height:34px;border:0 none;background:#3aa400;color:#fff;font-size:17px;line-height:34px;
+         letter-spacing:1px;cursor:pointer;border-radius:0;background-image:none!important;
+         padding:0;white-space:nowrap;text-align:center;font-family:inherit;font-weight:normal;
+         -webkit-appearance:none;appearance:none}
+#sgse_sb:hover{background:#339200!important}
+
+/* ===== 左侧分类框：高度贴合右栏，7 项均分填充，消除底部大片留白 ===== */
+#left_1{height:280px;overflow:visible}
+#left_1 #toolkitall{height:100%;box-sizing:border-box}
+#left_1 #nlhv,#left_1 #nlhv_main{height:100%;box-sizing:border-box}
+#left_1 #nlhv_main{display:flex;flex-direction:column;justify-content:space-between;padding-bottom:8px}
+#left_1 #nlhv_main>li{flex:0 0 auto;float:none;width:100%}
+/* ===== 窄屏：标签条压缩，保证 7 个引擎不被裁切 ===== */
+@media (max-width:1100px){
+#se_tabs li{padding:0 5px;font-size:12px}
+#se_tabs li img{width:13px;height:13px;margin-right:3px}
+#sgse_btn{flex:0 0 96px}
+#sgse_sb{width:96px;font-size:14px}
+}
+
+/* 窄屏：隐藏天气块，搜索区向右展开，避免与标签栏/按钮挤在一起 */
+@media (max-width:1150px){#weathermain{display:none!important}#sgse_main{right:20px}}

@@ -1,0 +1,11 @@
+@charset "utf-8";
+/* 首页背景音乐播放按钮（右下角悬浮） */
+#bgmBtn{position:fixed;right:24px;bottom:24px;width:46px;height:46px;border-radius:50%;background:#fff;border:1px solid #9bbed9;box-shadow:0 2px 8px rgba(0,0,0,.16);cursor:pointer;z-index:9998;display:flex;align-items:center;justify-content:center;transition:box-shadow .2s,border-color .2s;-webkit-tap-highlight-color:transparent}
+#bgmBtn:hover{border-color:#4c9ee0;box-shadow:0 3px 12px rgba(28,110,190,.3)}
+#bgmBtn .bgm-play{width:0;height:0;border-left:14px solid #2a7abf;border-top:9px solid transparent;border-bottom:9px solid transparent;margin-left:4px}
+#bgmBtn .bgm-pause{display:flex;align-items:center;justify-content:center}
+#bgmBtn .bgm-pause i{display:block;width:4px;height:16px;background:#2a7abf;margin:0 2px;border-radius:1px}
+#bgmBtn.playing{border-color:#2a7abf}
+#bgmBtn.playing::after{content:"";position:absolute;left:-4px;top:-4px;right:-4px;bottom:-4px;border-radius:50%;border:1px dashed #7fbfe8;animation:bgmspin 6s linear infinite}
+@keyframes bgmspin{to{transform:rotate(360deg)}}
+#bgmTip{position:fixed;right:24px;bottom:78px;background:rgba(0,0,0,.72);color:#fff;font-size:12px;line-height:1;padding:7px 10px;border-radius:3px;z-index:9999;display:none;white-space:nowrap}

@@ -1,0 +1,42 @@
+/* Search box for channel pages: engine tab bar + green button (960 header) */
+#header{position:relative;height:74px}
+#sgse_main{position:absolute;left:230px;right:auto;top:4px;width:660px;height:66px;float:none;margin:0;padding:0;z-index:120;box-sizing:border-box;overflow:visible}
+#sgse_fdiv{position:static;width:auto;height:auto;left:auto;top:auto;margin:0;padding:0;background:none;border:0 none;
+           box-sizing:border-box;display:flex;flex-wrap:wrap;align-items:flex-start}
+#sgse_icon,#sgse_menu,#se_brand{display:none!important}
+#se_tabs{margin:0;padding:0;list-style:none;height:30px;display:flex;flex-wrap:nowrap;align-items:stretch;
+         gap:0;overflow:visible;min-width:0;flex:0 0 100%;background:transparent;border-radius:0}
+#se_tabs li{display:flex;align-items:center;height:30px;padding:0 8px;font-size:13px;color:#3f3f3f;cursor:pointer;
+            background:transparent;white-space:nowrap;line-height:30px;flex:0 0 auto;border:0;width:auto;float:none;
+            position:relative;border-radius:0}
+#se_tabs li:first-child{padding-left:0}
+#se_tabs li:hover{background:#eef6e8}
+#se_tabs li img{width:16px;height:16px;margin-right:4px;display:block;border:0;flex:none}
+#se_tabs li.on{background:#3aa400;color:#fff;border-radius:2px}
+#se_tabs li.on:hover{background:#3aa400}
+#se_tabs li.more i.car{display:block;width:0;height:0;margin-left:5px;border-left:4px solid transparent;
+                       border-right:4px solid transparent;border-top:5px solid #8e8e8e}
+#se_tabs li.on.more i.car{border-top-color:#fff}
+#se_more{display:none;position:absolute;top:64px;right:0;left:auto;z-index:2000;min-width:104px;margin:0;
+         padding:4px 0;list-style:none;background:#fff;border:1px solid #cfcfcf;
+         box-shadow:0 3px 8px rgba(0,0,0,.15);border-radius:0}
+#se_more li{display:block;height:28px;line-height:28px;padding:0 14px;font-size:13px;
+            color:#3f3f3f;background:none!important;border-radius:0;white-space:nowrap;float:none;width:auto}
+#se_more li:hover{background:#eef6e8!important;color:#2f8b00}
+#se_more li.on{color:#3aa400;font-weight:bold}
+#sgse_f{display:flex;flex:1 1 auto;height:34px;margin:0;padding:0;min-width:0;align-items:stretch;
+        position:static;left:auto;top:auto;width:auto;float:none}
+#sgse_qb{flex:1 1 auto;width:auto;min-width:0;height:34px;border:1px solid #c6c6c6;background:#fff;
+         box-sizing:border-box;border-radius:0;float:none;position:relative;padding:0;margin:0}
+#sgse_kw{width:100%;height:32px;line-height:32px;font-size:14px;color:#333;padding:0 10px;margin:0;
+         border:0 none;background:transparent;box-sizing:border-box;outline:none}
+#sgse_btn{flex:0 0 108px;display:block;height:34px;padding:0;margin:0;float:none;box-sizing:border-box}
+#sgse_sb{width:108px;height:34px;border:0 none;background:#3aa400;color:#fff;font-size:17px;line-height:34px;
+         letter-spacing:1px;cursor:pointer;border-radius:0;background-image:none!important;padding:0;
+         white-space:nowrap;text-align:center;font-family:inherit;font-weight:normal;
+         -webkit-appearance:none;appearance:none}
+#sgse_sb:hover{background:#339200!important}
+
+/* 购物页等自带 #hdr_search 容器：标签再收窄一点 */
+#hdr_search #se_tabs li{padding:0 6px}
+#hdr_search #se_tabs li:first-child{padding-left:0}

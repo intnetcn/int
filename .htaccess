@@ -1,0 +1,59 @@
+# ============================================================
+# 天衍网站导航 · Apache 配置（放在站点根目录，文件名就是 .htaccess）
+# 每条指令都包在 <IfModule> 里：模块没开时自动跳过，不会把站点搞成 500
+# ============================================================
+
+# 首页优先，顺带关掉目录列表
+DirectoryIndex index.html
+Options -Indexes
+
+# ---------- 安全响应头 ----------
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set Permissions-Policy "geolocation=(), microphone=(), camera=()"
+    <FilesMatch "\.(php)$">
+        Header always set Cache-Control "no-store, max-age=0"
+    </FilesMatch>
+</IfModule>
+
+<IfModule mod_autoindex.c>
+    IndexIgnore *
+</IfModule>
+
+# ---------- 压缩 ----------
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/plain text/css text/xml
+    AddOutputFilterByType DEFLATE application/javascript application/json image/svg+xml
+</IfModule>
+
+# ---------- 缓存（HTML 不缓存，静态资源缓存一周） ----------
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType text/html "access plus 0 seconds"
+    ExpiresByType text/css "access plus 7 days"
+    ExpiresByType application/javascript "access plus 7 days"
+    ExpiresByType image/png "access plus 30 days"
+    ExpiresByType image/jpeg "access plus 30 days"
+    ExpiresByType image/gif "access plus 30 days"
+    ExpiresByType image/x-icon "access plus 30 days"
+</IfModule>
+
+# ---------- 留言数据目录兜底封锁（phply/data/.htaccess 是第一道，这里是第二道）----------
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^phply/data/ - [F,L]
+</IfModule>
+<IfModule mod_alias.c>
+    RedirectMatch 403 (?i)/phply/data/
+</IfModule>
+
+# ---------- PHP 运行参数（仅 mod_php 有效；用 PHP-FPM 请看 phply/.user.ini）----------
+<IfModule mod_php.c>
+    php_flag display_errors Off
+    php_flag log_errors On
+    php_value expose_php Off
+    php_value upload_max_filesize 2M
+    php_value post_max_size 2M
+</IfModule>
