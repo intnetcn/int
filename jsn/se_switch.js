@@ -211,5 +211,7 @@
 
     form.setAttribute("action", "javascript:;");
     form.onsubmit = function (ev) { if (ev && ev.preventDefault) ev.preventDefault(); return doSearch(); };
+    /* 输入框占位提示（仅视觉提示，不影响任何既有逻辑） */
+    try { if (!kw.getAttribute("placeholder")) kw.setAttribute("placeholder", "\u8BF7\u8F93\u5165\u5173\u952E\u8BCD"); } catch (e) {}
     window.sgse_sm = doSearch;
 })();

@@ -1,0 +1,368 @@
+@charset "utf-8";
+/* =============================================================
+   天衍网站导航 · 仿 www.xuw.net 样式皮肤
+   文件名：css/xuw_home.css
+   用途：只覆盖视觉样式，不改动任何 HTML 结构与站内链接内容
+   加载：在本页原有 cssn/*.css 之后引入，桌面端（≥1000px）走 990px 定宽版式，
+        窄屏仍由 cssn/fluid.css + cssn/mobile.css 接管，只做配色统一
+   换色：只改下面 :root 里的 6 个变量即可整体换主色
+   ============================================================= */
+
+:root{
+  --xuw-green:      #390;      /* 主色：链接/标题/悬停底色 */
+  --xuw-green-2:    #36a603;   /* 按钮绿 */
+  --xuw-green-3:    #4fb62a;   /* 亮绿 */
+  --xuw-line:       #aad69e;   /* 卡片描边（深） */
+  --xuw-line-2:     #c3e2bb;   /* 卡片描边（浅） */
+  --xuw-tint:       #f1faed;   /* 栏目底纹 */
+  --xuw-tint-2:     #f7fff4;   /* 搜索条底纹 */
+  --xuw-blue:       #4682B4;   /* 顶栏/页脚链接蓝 */
+  --xuw-text:       #000;
+  --xuw-text-2:     #333;
+}
+
+/* ---------------- 基础排版：与 xuw.net 一致的正文字体 ---------------- */
+html{-webkit-text-size-adjust:100%}
+body{
+  background:var(--xuw-surface) linear-gradient(180deg,var(--xuw-grad-1) 0,var(--xuw-grad-2) 110px,var(--xuw-surface) 240px) no-repeat;
+  color:var(--xuw-text);
+  font:15px/1.7 "Microsoft YaHei","微软雅黑","PingFang SC","Hiragino Sans GB",Tahoma,Geneva,"\5B8B\4F53",sans-serif;
+}
+#tbody{font-family:inherit;font-size:15px}
+#tbodybg{display:none}
+
+/* 链接：常态黑字，悬停绿字 + 下划线（xuw 顶栏/页脚的做法） */
+a{color:var(--xuw-text);text-decoration:none}
+a:hover{color:var(--xuw-green);text-decoration:underline;background:none}
+/* 列表区域的链接：悬停整块绿底白字（xuw 站内列表的标志性交互） */
+#hotsites table td a:hover,
+#urlcate li a:hover,
+#cool .catelist li a:hover,
+.catelist li a:hover,
+#footer a:hover{background:var(--xuw-green);color:#fff;text-decoration:none}
+
+/* ---------------- 顶部通栏 ---------------- */
+#upper{height:34px;font-size:13px;overflow:visible}
+#upperbg{height:34px;background:var(--xuw-surface);border-bottom:1px solid var(--xuw-line-5)}
+#upperct{width:990px;height:34px;line-height:34px}
+#upperzy{width:auto;height:34px}
+#upperzy a{padding:0;margin-right:18px;color:var(--xuw-blue);font-size:13px}
+#upperzy a:hover{color:var(--xuw-green);text-decoration:underline;background:none}
+#uppertx{display:none}
+
+/* ---------------- 头部：LOGO 左、天气右、搜索条独占一行 ---------------- */
+#header{
+  width:990px;height:auto;padding:14px 0 0;
+  display:flex;flex-wrap:wrap;align-items:center;
+  position:relative;z-index:101;
+}
+#logo{width:108px;height:72px;float:none;margin:0;position:static;flex:0 0 auto}
+#logo .logo{width:108px;height:72px;background:none;display:block}
+#logo .lgimg{width:100%!important;height:100%!important;display:block;border:0;object-fit:contain!important}
+
+/* LOGO 与天气之间的日期块（公历 + 农历，仿 xuw.net） */
+#xuwdate{
+  flex:0 0 auto;align-self:center;
+  margin:0 0 0 24px;padding:0 0 0 24px;
+  border-left:1px solid var(--xuw-line-3);
+  text-align:center;line-height:1.55;
+  font-size:13px;color:var(--xuw-text-4);
+}
+#xuwdate b{display:block;font-size:13px;font-weight:normal;color:var(--xuw-text-2);white-space:nowrap;letter-spacing:.5px}
+#xuwdate span{display:block;font-size:12px;color:var(--xuw-text-5);white-space:nowrap;letter-spacing:.5px}
+#weathermain{width:auto;height:auto;float:none;margin:0 0 0 auto;overflow:visible;flex:0 0 auto}
+
+/* 天气：未来 7 天（jsn/wx7.js 渲染，样式全在这里） */
+.wx7{display:flex;align-items:flex-start;gap:6px}
+.wx7-hd{flex:0 0 auto;width:58px;padding:6px 0 0;text-align:center;line-height:1.35}
+.wx7-city{display:block;font-size:14px;font-weight:bold;color:var(--xuw-green);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wx7-sub{display:block;font-size:11px;font-style:normal;color:var(--xuw-text-5);white-space:nowrap}
+.wx7-list{display:flex;list-style:none;margin:0;padding:0;flex:0 0 auto}
+.wx7-list li{
+  width:88px;height:auto;box-sizing:border-box;padding:5px 0 5px;
+  text-align:center;line-height:1.2;border-radius:4px;
+  -webkit-transition:background .15s ease;transition:background .15s ease;
+}
+.wx7-list li:hover{background:var(--xuw-tint)}
+.wx7-list li.on{background:var(--xuw-tint);box-shadow:inset 0 0 0 1px var(--xuw-line-2)}
+.wx7-d{display:block;font-size:12px;color:var(--xuw-text-4)}
+.wx7-i{display:block;width:24px;height:24px;margin:1px auto 0}
+.wx7-i svg{display:block;width:24px;height:24px}
+.wx7-w{display:block;height:15px;font-size:11px;color:var(--xuw-text-5);white-space:nowrap;overflow:hidden}
+.wx7-t{display:block;font-size:12px;color:var(--xuw-text-5);white-space:nowrap}
+.wx7-t b{font-weight:bold;color:var(--xuw-hot)}
+.wx7-list .wx7-load{width:auto;height:auto;padding:24px 12px;font-size:12px;color:var(--xuw-text-5);line-height:1.4}
+
+/* 搜索区：整行铺满，浅绿底 + 细绿边，与 xuw 搜索条同构 */
+#sgse_main{
+  position:static;left:auto;right:auto;top:auto;
+  order:3;flex:0 0 100%;width:100%;height:auto;
+  margin:14px 0 18px;padding:0;overflow:visible;
+}
+#sgse_fdiv{
+  position:static;top:auto;left:auto;
+  display:flex!important;flex-direction:row!important;flex-wrap:wrap!important;align-items:center!important;
+  width:100%!important;max-width:100%!important;height:auto!important;margin:0!important;
+  padding:10px 12px 12px;box-sizing:border-box;
+  background:var(--xuw-tint-2);border:1px solid var(--xuw-line-2);border-radius:4px;
+  box-shadow:0 2px 6px var(--xuw-shadow);
+}
+/* 引擎标签条 */
+#se_tabs{
+  display:flex;flex-wrap:nowrap;align-items:stretch;
+  align-self:stretch!important;flex:0 0 100%!important;
+  width:auto!important;height:30px;margin:0 0 9px!important;padding:0;list-style:none;
+  box-sizing:border-box;
+}
+#se_tabs li{
+  display:flex;align-items:center;float:none;flex:0 0 auto;
+  height:28px;line-height:28px;padding:0 10px;margin:0 2px 0 0;
+  font-size:13px;color:var(--xuw-text-2);background:transparent;
+  border-radius:3px;cursor:pointer;white-space:nowrap;
+}
+#se_tabs li:first-child{padding-left:10px}
+#se_tabs li img{width:15px;height:15px;margin-right:5px;display:block;border:0;flex:none}
+#se_tabs li:hover{background:var(--xuw-tint-h);color:var(--xuw-green)}
+#se_tabs li.on,
+#se_tabs li.on:hover{background:var(--xuw-green-2)!important;color:#fff!important;font-weight:bold}
+
+/* 当前引擎标识 + 输入框 + 搜索按钮 */
+#sgse_f{
+  display:flex!important;flex:1 1 0%!important;align-items:center;
+  width:auto!important;height:46px;margin:0;padding:0;min-width:0;
+}
+#se_brand{
+  display:flex!important;align-items:center;flex:0 0 auto!important;
+  width:auto!important;height:46px;padding:0 14px 0 0;margin:0 12px 0 0;
+  border-right:1px solid var(--xuw-line-3);
+  font-size:16px!important;font-weight:bold;line-height:46px;
+  text-decoration:none;
+}
+#se_brand img{width:22px;height:22px;margin-right:6px;border:0}
+#se_brand em{font-style:normal}
+#se_brand:hover{background:none;text-decoration:none}
+#sgse_qb{
+  flex:1 1 auto;width:auto;min-width:0;height:46px;
+  display:flex;align-items:center;
+  padding:0 12px;box-sizing:border-box;
+  background:var(--xuw-surface);border:1px solid var(--xuw-line-2);border-radius:3px;
+  box-shadow:none;
+}
+#sgse_qb:focus-within{border-color:var(--xuw-green-2);box-shadow:0 0 0 2px var(--xuw-glow)}
+/* 输入框内的小图标：桌面端已有左侧引擎标识，这里隐藏避免重复 */
+#se_qicon{display:none;width:22px;height:22px;margin-right:8px;flex:0 0 auto}
+#se_qicon img{width:20px;height:20px;display:block;border:0}
+#sgse_kw{
+  flex:1 1 auto!important;width:auto!important;min-width:0;
+  height:44px!important;line-height:44px!important;
+  font-size:16px;color:var(--xuw-text);
+  padding:0 0 0 2px!important;margin:0;border:0 none;background:transparent;outline:none;
+}
+#sgse_kw::placeholder{color:var(--xuw-text-5);font-size:15px}
+#sgse_btn{flex:0 0 132px!important;width:132px!important;height:46px;margin:0 0 0 10px;padding:0;float:none;display:block!important}
+#sgse_sb{
+  width:132px!important;height:46px;line-height:46px;
+  background:var(--xuw-green-2)!important;background-image:none!important;
+  color:#fff;font-size:16px;font-weight:bold;letter-spacing:3px;
+  border:0 none;border-radius:3px;cursor:pointer;
+  font-family:inherit;-webkit-appearance:none;appearance:none;
+}
+#sgse_sb:hover{background:var(--xuw-green)!important}
+
+/* ---------------- 主体两栏 ---------------- */
+#main{width:990px;position:relative;clear:both;margin:0 auto}
+#maintop,#mainbo{
+  width:990px;position:relative;clear:both;margin:0 auto;
+  display:flex;flex-wrap:wrap;align-items:stretch;gap:10px;
+}
+#maintop{margin-bottom:10px}
+#mainbo{margin-bottom:0}
+.left,.right,.center{background:var(--xuw-surface)}
+.left,.right{border:1px solid var(--xuw-line);border-radius:2px;margin-bottom:0}
+#left_1{width:220px;flex:0 0 220px;height:auto!important;overflow:hidden;order:1}
+#right_1{flex:1 1 0%!important;width:auto!important;min-width:0;height:auto!important;overflow:hidden;border-width:2px;position:static;order:2}
+#left_2{width:220px;flex:0 0 220px;height:auto!important;background:var(--xuw-surface);overflow:hidden;order:1}
+#right_2{flex:1 1 0%!important;width:auto!important;min-width:0;height:auto!important;overflow:hidden;border-width:2px;order:3}
+#right_3,#right_4{display:none}
+
+/* ---------------- 左栏①：频道速达（原 #nlhv 子导航） ---------------- */
+#toolkitall,#nlhv,#nlhv_main{height:auto!important;width:100%}
+#nlhv_main{display:flex;flex-direction:column;justify-content:space-between!important;padding:6px 0;margin:0;list-style:none}
+#left_1 #nlhv_main>li{
+  flex:0 0 auto;float:none;width:100%;
+  height:34px;line-height:34px;
+  padding:0 0 0 34px;box-sizing:border-box;
+  position:relative;clear:both;
+}
+#left_1 #nlhv_main>li:hover{background-color:var(--xuw-tint)}
+#nlhv_main .memu{float:left;position:static;width:auto;height:34px;display:flex;align-items:center;overflow:visible}
+#nlhv_main .memu a.l{color:var(--xuw-text-2);font-size:14px;line-height:34px;text-decoration:none}
+#nlhv_main .memu a.l:hover{color:var(--xuw-green);background:none;text-decoration:underline}
+#nlhv_main .memu span.l{float:left;padding:0 5px;color:var(--xuw-text-6);font-size:12px}
+#nlhv_main .link{float:none;width:auto;height:34px;text-align:left}
+#nlhv_main .link a{margin-left:8px;font-size:13px;color:var(--xuw-text-4)}
+#nlhv #nlhv_tv_num,
+#nlhv #nlhv_mv_num,
+#nlhv #nlhv_tuan_num{display:none}
+
+/* ---------------- 右栏①：常用名站表格 ---------------- */
+#quickbar{
+  height:34px;line-height:34px;padding:0 14px 0 14px;
+  background:var(--xuw-tint);border-bottom:1px solid var(--xuw-line-2);
+  font-size:13px;color:var(--xuw-text-2);white-space:nowrap;overflow:hidden;box-sizing:border-box;
+  position:relative;padding-right:112px;
+}
+#quickbar a{color:var(--xuw-text-2);font-size:13px;padding:0 2px;border-radius:2px;text-decoration:none}
+#quickbar a:hover{background:none;color:var(--xuw-green);text-decoration:underline}
+#quickbar i{color:var(--xuw-line-3);font-style:normal;margin:0 4px}
+#qh_sethome{
+  position:absolute;right:10px;top:5px;height:24px;line-height:22px;
+  padding:0 12px;border:1px solid var(--xuw-line-2);border-radius:12px;
+  background:var(--xuw-surface);color:var(--xuw-green);font-size:12px;text-decoration:none;box-sizing:border-box;
+}
+#qh_sethome:hover{background:var(--xuw-green);color:#fff;border-color:var(--xuw-green);text-decoration:none}
+
+#hotentry,#hotsites,#hotsite,#hotandins,#hotsitearea1,#s_interest,#s_big_tag{width:auto}
+#hotentry{margin:0;padding:0}
+#hotsites{height:auto}
+#hotsite{
+  width:auto;height:auto;margin:0;padding:0;text-align:center;overflow:visible;
+  font-size:14px;
+}
+#hotsites table{
+  width:100%;height:auto;table-layout:fixed;border-collapse:collapse;margin:0;
+}
+#hotsites table td{
+  width:auto;height:36px;line-height:36px;padding:0 2px;
+  text-align:center;vertical-align:middle;
+  border-bottom:1px solid var(--xuw-line-4);
+}
+#hotsites table tr:last-child td{border-bottom:0}
+#hotsites table tr:hover td{background:var(--xuw-tint-3)}
+#hotsites table td a{
+  display:inline-block;height:26px;line-height:26px;
+  padding:0 7px;border-radius:2px;font-size:14px;vertical-align:middle;
+}
+#hotsites .slfr a{padding:0 7px}
+#hotsitearea1{margin:0 auto;border:0;padding:10px 12px;height:auto}
+#hotsitearea1 .hs_loading{width:100%;height:120px;background-position:center center}
+
+/* ---------------- 左栏②：分类速查（原 #urlcate） ---------------- */
+#urlcate{width:100%!important;height:auto;font-size:14px;line-height:28px;padding:4px 0 10px;box-sizing:border-box}
+#urlcate ul{width:auto;padding:0 10px;margin:0;clear:both;overflow:hidden}
+#urlcate p{
+  width:auto;height:auto;line-height:30px;padding:8px 2px 2px;
+  color:var(--xuw-green);font-weight:bold;font-size:15px;
+}
+#urlcate li{
+  width:50px;height:28px;line-height:28px;float:left;
+  padding:0;overflow:hidden;text-align:center;font-size:14px;
+}
+#urlcate li a{display:block;height:28px;line-height:28px;border-radius:2px;font-size:14px}
+#urlcate ul:first-child p{padding-top:4px}
+
+/* ---------------- 右栏②：分类直达（原 #cool） ---------------- */
+#cool{width:auto;height:auto;font-size:14px;line-height:30px;padding:0}
+.catetitle{
+  height:auto;line-height:32px;padding:6px 14px;
+  background:var(--xuw-tint);border-bottom:1px solid var(--xuw-line-2);
+  clear:both;font-size:14px;font-weight:bold;
+}
+.catetitle a{color:var(--xuw-green);margin-right:22px;font-weight:normal;font-size:14px;padding:0 3px;border-radius:2px}
+.catetitle a:hover{background:var(--xuw-green);color:#fff;text-decoration:none}
+.catetitle+.catelist{padding-top:0}
+
+#cool .catelist{
+  display:flex;align-items:center;flex-wrap:nowrap;
+  width:100%;height:34px;line-height:34px;
+  padding:0 12px;box-sizing:border-box;
+  border-bottom:1px dashed var(--xuw-line-4);
+  clear:both;
+}
+#cool .catelist li{
+  float:none;flex:1 1 0;width:auto;min-width:0;
+  height:34px;line-height:34px;overflow:hidden;
+  font-size:14px;padding:0;
+}
+#cool .catelist li a{
+  display:block;height:26px;line-height:26px;
+  padding:0 5px;margin-right:6px;border-radius:2px;
+  font-size:14px;color:var(--xuw-text);
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
+#cool .catelist .catelitl{flex:0 0 78px;width:78px;font-weight:bold}
+#cool .catelist .catelitl a{color:var(--xuw-green);padding:0 4px 0 0;margin-right:0}
+#cool .catelist .catemore{flex:0 0 56px;width:56px;margin-left:0;text-align:right;font-size:13px}
+#cool .catelist .catemore a{color:var(--xuw-text-5);margin-right:0;font-size:13px}
+
+/* ---------------- 页脚（#center_9 位于 #mainbo 内部，需独占一行） ---------------- */
+#center_9{width:100%!important;flex:0 0 100%!important;order:9;height:auto;border:0 none;background:none;text-align:center;margin:6px 0 0;clear:both;box-sizing:border-box}
+#footer{
+  width:auto;padding:16px 0 20px;height:auto;line-height:1.9;
+  text-align:center;color:var(--xuw-text-3);font-size:13px;
+  border-top:1px solid var(--xuw-line-5);background:none;
+}
+#footer a{color:var(--xuw-blue);padding:0 2px}
+#footer #ft_icp{color:var(--xuw-text-5)}
+
+/* ---------------- 左栏两张卡片：内容随卡高均匀铺开，消除底部大片空白 ---------------- */
+#left_1{display:flex!important;flex-direction:column!important}
+#left_1>#toolkitall{flex:1 1 auto!important;display:flex!important;flex-direction:column!important;min-height:0}
+#left_1 #nlhv{flex:1 1 auto!important;display:flex!important;flex-direction:column!important;min-height:0}
+#left_1 #nlhv_main{flex:1 1 auto!important;min-height:0}
+#left_2{display:flex!important;flex-direction:column!important}
+#left_2>#urlcate{flex:1 1 auto!important;display:flex!important;flex-direction:column!important;justify-content:space-between!important;min-height:0}
+
+/* 背景音乐按钮：跟随主色 */
+.bgmBtn{background:var(--xuw-green-3)!important}
+.bgmBtn:hover{background:var(--xuw-green-d2)!important}
+
+/* ---------------- 窄屏（≤999px）：只统一配色，版式交给 fluid/mobile ---------------- */
+@media (max-width:999px){
+  body{background:var(--xuw-surface)}
+  #upperbg{background:var(--xuw-surface);border-bottom:1px solid var(--xuw-line-5)}
+  #upperzy a{color:var(--xuw-blue)}
+  #quickbar{background:var(--xuw-tint);border-bottom:1px solid var(--xuw-line-2)}
+  #sgse_fdiv{background:var(--xuw-tint-2)}
+  #sgse_sb{background:var(--xuw-green-2);color:#fff;border-radius:3px}
+  #sgse_qb{border-color:var(--xuw-line-2)}
+  .left,.right{border-color:var(--xuw-line)}
+  .catetitle{background:var(--xuw-tint);border-bottom:1px solid var(--xuw-line-2)}
+  .catetitle a,.catelitl a,#urlcate p{color:var(--xuw-green)}
+  #footer{color:var(--xuw-text-3);border-top:1px solid var(--xuw-line-5)}
+  #se_tabs li.on{background:var(--xuw-green-2)!important;color:#fff!important}
+}
+
+/* ---------------- 手机（≤900px）：撤销桌面栅格，交回 mobile.css ---------------- */
+@media (max-width:900px){
+  #header{display:block!important;width:auto;padding:0!important}
+  #weathermain{display:block!important;width:100%!important;margin:8px 0 0!important}
+  #xuwdate{border-left:0;margin:8px 0 0;padding:0;display:flex;justify-content:center;align-items:baseline;gap:8px}
+  #xuwdate b,#xuwdate span{display:inline;font-size:13px}
+  .wx7{display:block}
+  .wx7-hd{width:auto;padding:0 0 4px;display:flex;align-items:baseline;justify-content:center;gap:6px}
+  .wx7-list{display:grid;grid-template-columns:repeat(4,1fr);gap:2px}
+  .wx7-list li{width:auto;height:auto;padding:4px 0 5px}
+  .wx7-list .wx7-load{width:auto;height:auto;line-height:1.4;text-align:center;padding:10px 0}
+  #sgse_main{order:0;flex:none;width:100%!important;margin:6px 0 8px!important}
+  #sgse_fdiv{width:100%!important;padding:8px 10px!important}
+  #se_tabs{flex:0 0 100%!important;align-self:stretch!important;margin:0 0 6px!important}
+  #se_brand{display:none!important}
+  #se_qicon{display:flex!important}
+  #sgse_f{flex:1 1 auto!important;width:auto!important;height:38px!important}
+  #sgse_btn{flex:0 0 92px!important;width:92px!important;height:38px!important;margin:0 0 0 8px!important}
+  #sgse_kw{height:36px!important;line-height:36px!important;font-size:15px!important}
+  #sgse_sb{width:92px!important;height:38px!important;line-height:38px!important;font-size:16px!important;letter-spacing:1px}
+  #maintop,#mainbo{display:block;width:auto}
+  #left_1,#right_1,#left_2,#right_2{order:0;flex:none;width:auto!important}
+  #right_1,#right_2{border-width:1px}
+  #center_9{order:0;flex:none;width:100%!important;margin:0}
+  #hotsites table{table-layout:auto}
+  #cool .catelist{display:block;height:auto;padding:0 10px;min-height:26px}
+  #cool .catelist li{float:left;width:25%!important;flex:none}
+  #cool .catelist .catelitl{width:25%!important;flex:none}
+  #cool .catelist .catemore{width:25%!important;flex:none;text-align:left}
+  #cool .catelist li a{margin-right:0}
+  #left_1 #nlhv_main>li{height:26px!important;line-height:26px!important;padding-left:28px!important}
+  #nlhv_main .memu a.l{line-height:26px!important}
+}
