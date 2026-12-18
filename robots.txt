@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /phply/
+
+# 站点地图
+Sitemap: https://49.net.cn/sitemap.xml
