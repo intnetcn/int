@@ -574,7 +574,7 @@ function onlyNum(ev)
 var sugPings = new Array();
 //ping back
 function pingBack(act){
-	var s1 = "http://61.135.188.217:8080/c.jpg";
+	var s1 = ""; /* 原为搜狗 http 埋点图，https 下必被拦截，已置空 */
 	var s2 = "http://pb.sogou.com/sugg.gif";	
 	var url="?w="+encodeURIComponent(sug$(inputid).value)+"&k="+encodeURIComponent(bak)+"&type="+sugType+"&s=";
 	if(SugPara['isSug'])

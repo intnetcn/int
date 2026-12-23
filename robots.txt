@@ -1,6 +1,8 @@
 User-agent: *
 Allow: /
-Disallow: /phply/
+
+# 工具页不收录
+Disallow: /go.html
 
 # 站点地图
 Sitemap: https://49.net.cn/sitemap.xml

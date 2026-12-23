@@ -7,7 +7,7 @@
 <title>天衍网</title>
 <meta name="description" content="打造您的专属上网主页：天衍网站导航提供网站分类目录索引与网址收录检索，精选国内外优质网站资源，涵盖新闻资讯、搜索引擎、学习教育、办公工具、购物电商、软件下载、影视娱乐、生活服务、开发技术等，为您提供高效便捷的一站式网址导航服务。">
 <meta name="keywords" content="新闻,资讯,搜索,开源,学习,教育,办公,工具,购物,电商,软件,下载,影视,娱乐,生活,服务,开发,技术,ai">
-<meta name="author" content="http://49.net.cn/">
+<meta name="author" content="https://49.net.cn/">
 <meta name="copyright" content="天衍网">
 <meta name="robots" content="index, follow">
 <meta property="og:title" content="天衍网">
@@ -43,30 +43,46 @@ function gck(n){var a=document.cookie.match(new RegExp("(^| )"+n+"=([^;]*)(;|$)"
 <link rel="stylesheet" type="text/css" href="css/themes.css?V=20261219" /><link rel="stylesheet" type="text/css" href="css/xuw_home.css?V=20261218" />
 <link rel="icon" href="images/favicon.ico?V=20261244" type="image/x-icon">
 <link rel="apple-touch-icon" href="images/apple_touch_icon.png?V=20261244">
+<!-- 首页搜索条：整条固定宽度，不随窗口拉伸。
+     输入框外框 513（里面 input = 513 - 24 内边距 - 2 边框 = 487）
+     + 间距 10 + 按钮 132 = 655（这是"输入框 + 按钮"的合计宽）
+     连上左侧搜索引擎图标 104，整条绿底搜索条 = 655 + 104 + 左右内边距 24 = 783
+     改宽度只改这一个数：别的都按它算，改完用计算器核一下 513+10+132 是否等于你要的总宽 -->
+<style type="text/css">
+@media (min-width:960px){
+    /* 整条不再撑满，缩到内容宽 */
+    #sgse_fdiv { width:max-content !important; max-width:100% !important; }
+    /* 图标 + 输入框 + 按钮 排成一行，不换行、不拉伸 */
+    #sgse_f    { flex:0 0 auto !important; width:auto !important; flex-wrap:nowrap !important; }
+    #sgse_qb   { flex:0 0 513px !important; width:513px !important; }
+    #sgse_kw   { flex:1 1 auto !important; width:100% !important; }
+    #sgse_btn  { flex:0 0 132px !important; width:132px !important; margin-left:10px !important; }
+}
+</style>
 </head>
 
 <body class="ixhome"><h1 style="position:absolute;overflow:hidden;width:1px;height:1px;margin:-1px;padding:0;border:0;clip:rect(0 0 0 0);white-space:nowrap;">天衍网站导航</h1>
 <IE:homePage id="oHomePage" style="behavior:url(#default#homepage)"></IE:homePage>
 <div id="upper">
 <div id="upperbg"></div>
-<div id="upperct"><div id="uppertx"></div><div id="upperzy"><a href="http://www.zcze.com/" rel="noopener">真诚泽恩</a><a href="http://www.net.wang/" rel="noopener">上网导航</a><a href="http://www.469.org/" rel="noopener">速录集</a><a href="http://www.zc.biz/" rel="noopener">轻导航</a><a href="http://49.net.cn/" rel="noopener">天衍网</a></div></div></div>
+<div id="upperct"><div id="uppertx"></div><div id="upperzy"><a href="http://www.zcze.com/" rel="noopener">真诚泽恩</a><a href="http://www.net.wang/" rel="noopener">上网导航</a><a href="http://www.469.org/" rel="noopener">速录集</a><a href="http://www.zc.biz/" rel="noopener">轻导航</a><a href="/" rel="noopener">天衍网</a></div></div></div>
 
 <div id="tbody"><div id="tbodybg"></div>
-<div id="head"><div id="header"><div id="logo"><a href="/" class="logo" rel="noopener"><img class="lgimg" src="images/v32/logo_1112292.png?V=20261244" alt="天衍网址导航"></a></div><div id="xuwdate"><b id="xdSolar"></b><span id="xdLunar"></span></div><div id="weathermain"><div id="wx7" class="wx7"><div class="wx7-hd"><strong class="wx7-city">&nbsp;</strong><em class="wx7-sub">未来7天</em></div><ul class="wx7-list"><li class="wx7-load">天气加载中…</li></ul></div></div><div id="sgse_main"><div id="sgse_fdiv"><form name="sgse_f" id="sgse_f" action="http://so.ie.sogou.com/s/" target="_blank"><div id="sgse_icon" onclick="sgse_selc();" title="点击切换搜索引擎"><span class="sogou_2" id="sgse_seli"></span><span id="sgse_arrow"></span></div><div id="sgse_qb"><input type="text" name="wd" id="sgse_kw" onmouseover="this.focus();" x-webkit-speech lang="zh-CN" onwebkitspeechchange="webkit_speech_pb()" /></div><div id="sgse_btn" id="query_btn"><input type="submit" value="搜 索" id="sgse_sb" /><input type="hidden" name="s" id="sgse_st" value="2" /><input type="hidden" name="selrd" id="sgse_sid" value="sogou" /><input type="hidden" name="prt" value="2" /><input type="hidden" name="slr" id="sgse_sr" value="1" /></div></form><ul id="sgse_menu"></ul></div></div></div>
+<div id="head"><div id="header"><div id="logo"><a href="/" class="logo" rel="noopener"><img class="lgimg" src="images/v32/logo_1112292.png?V=20261244" alt="天衍网址导航"></a></div><div id="xuwdate"><b id="xdSolar"></b><span id="xdLunar"></span></div><div id="weathermain"><div id="wx7" class="wx7"><div class="wx7-hd"><strong class="wx7-city">&nbsp;</strong><em class="wx7-sub">未来7天</em></div><ul class="wx7-list"><li class="wx7-load">天气加载中…</li></ul></div></div><div id="sgse_main"><div id="sgse_fdiv"><form name="sgse_f" id="sgse_f" action="https://www.sogou.com/web" target="_blank"><div id="sgse_icon" onclick="sgse_selc();" title="点击切换搜索引擎"><span class="sogou_2" id="sgse_seli"></span><span id="sgse_arrow"></span></div><div id="sgse_qb"><input type="text" name="wd" id="sgse_kw" onmouseover="this.focus();" x-webkit-speech lang="zh-CN" onwebkitspeechchange="webkit_speech_pb()" /></div><div id="sgse_btn" id="query_btn"><input type="submit" value="搜 索" id="sgse_sb" /><input type="hidden" name="s" id="sgse_st" value="2" /><input type="hidden" name="selrd" id="sgse_sid" value="sogou" /><input type="hidden" name="prt" value="2" /><input type="hidden" name="slr" id="sgse_sr" value="1" /></div></form><ul id="sgse_menu"></ul></div></div></div>
 
 
 </div>
 
 
-<div id="main" class="main"><div id="maintop"><div id="right_1" class="right"><div id="quickbar"><a href="#sec_life" rel="noopener">生活服务</a><i>|</i><a href="#sec_fun" rel="noopener">娱乐休闲</a><i>|</i><a href="#sec_area" rel="noopener">各地导航</a><i>|</i><a href="#sec_other" rel="noopener">其他分类</a><i>|</i><a href="https://www.gov.cn/" target="_blank" rel="nofollow noopener">政务服务</a><a href="javascript:void(0)" id="qh_sethome" title="把本站设为浏览器主页" rel="noopener">设置首页</a></div><div id="hotentry"><div id="hotandins"><div class="editset"><a id="editset" href="javascript:showhotsitearea()" rel="noopener">设置网址</a>您最常访问的网址<span id="hs_defentry" onclick="defshow_entry(2)" style="display:none"><input id="hs_defentry_input" type="checkbox" />默认显示</span></div><div id="hotsitearea1"><div class="hs_loading"></div></div><div id="s_interest"></div><div id="s_big_tag"></div><div id="hotandins_ts" style="display:none"></div></div><div id="hotsites"><div id="hotsite">
-<table class="sitelist" width=100%><tr class="slfr"><td><a href="https://www.baidu.com/" target="_blank" rel="noopener">百度</a>&#8226;<a href="http://zhidao.baidu.com/" target="_blank" rel="noopener">知道</a></td><td><a href="http://www.sina.com.cn/" target="_blank" rel="noopener">新浪</a>&#8226;<a href="https://weibo.com/" target="_blank" rel="noopener">微博</a></td><td><a href="http://www.163.com/" target="_blank" rel="noopener">网易</a>&#8226;<a href="http://email.163.com/" target="_blank" rel="noopener">邮箱</a></td><td><a href="http://www.qq.com/" target="_blank" rel="noopener">腾讯</a>&#8226;<a href="http://qzone.qq.com/" target="_blank" rel="noopener">空间</a></td><td><a href="http://www.sohu.com/" target="_blank" rel="noopener">搜狐</a>&#8226;<a href="http://news.sohu.com/" target="_blank" rel="noopener">新闻</a></td><td><a href="http://www.ifeng.com/" target="_blank" rel="noopener">凤凰</a>&#8226;<a href="https://news.ifeng.com/mil/" target="_blank" rel="noopener">军事</a></td></tr>
-<tr><td><a href="https://www.sogou.com/" target="_blank" id="hotsite_sogou" rel="noopener">搜　狗</a></td><td><a href="http://www.people.com.cn/" target="_blank" rel="noopener">人 民 网</a></td><td><a href="http://www.xinhuanet.com/" target="_blank" rel="noopener">新 华 网</a></td><td><a href="https://www.zhihu.com/" target="_blank" rel="noopener">知　乎</a></td><td><a href="https://www.cctv.com/" target="_blank" rel="noopener">CNTV</a></td><td><a href="https://www.gov.cn/" target="_blank" rel="noopener">中国政府网</a></td></tr>
-<tr><td><a href="https://www.autohome.com.cn/" target="_blank" rel="noopener">汽车之家</a></td><td><a href="https://www.tmall.com/" target="_blank" rel="noopener">天　猫</a></td><td><a href="https://www.taobao.com/" target="_blank" rel="noopener">淘 宝 网</a></td><td><a href="https://www.youku.com/" target="_blank" rel="noopener">优 酷 网</a></td><td><a href="https://v.qq.com/" target="_blank" rel="noopener">腾讯视频</a></td><td><a href="https://www.bilibili.com/" target="_blank" rel="noopener">哔哩哔哩</a></td></tr>
-<tr><td><a href="http://www.renren.com/" target="_blank" rel="noopener">人 人 网</a></td><td><a href="https://www.mogujie.com/" target="_blank" rel="noopener">蘑 菇 街</a></td><td><a href="http://www.meilishuo.com/" target="_blank" rel="noopener">美 丽 说</a></td><td><a href="https://www.xiaohongshu.com/" target="_blank" rel="noopener">小 红 书</a></td><td><a href="https://www.pconline.com.cn/" target="_blank" rel="noopener">太平洋电脑</a></td><td><a href="https://www.dewu.com/" target="_blank" rel="noopener">得　物</a></td></tr>
-<tr><td><a href="https://www.smzdm.com/" target="_blank" rel="noopener">什么值得买</a></td><td><a href="https://www.vmall.com/" target="_blank" rel="noopener">华为商城</a></td><td><a href="https://www.ele.me/" target="_blank" rel="noopener">饿 了 么</a></td><td><a href="https://www.eastmoney.com/" target="_blank" rel="noopener">东方财富</a></td><td><a href="https://36kr.com/" target="_blank" rel="noopener">36 氪</a></td><td><a href="https://www.cmbchina.com/" target="_blank" rel="noopener">招商银行</a></td></tr>
-<tr><td><a href="https://www.amap.com/" target="_blank" rel="noopener">高德地图</a></td><td><a href="https://www.mi.com/" target="_blank" rel="noopener">小米商城</a></td><td><a href="https://www.58.com/" target="_blank" rel="noopener">58 同城</a></td><td><a href="https://www.elong.com/" target="_blank" rel="noopener">艺龙酒店</a></td><td><a href="https://www.qunar.com/" target="_blank" rel="noopener">去 哪 儿</a></td><td><a href="https://www.icbc.com.cn/" target="_blank" rel="noopener">工商银行</a></td></tr>
-<tr><td><a href="https://www.jd.com/" target="_blank" style="color:green;" rel="noopener">京东特卖</a></td><td><a href="https://www.dianping.com/" target="_blank" rel="noopener">大众点评</a></td><td><a href="https://you.163.com/" target="_blank" rel="noopener">网易严选</a></td><td><a href="https://www.suning.com/" target="_blank" rel="noopener">苏宁易购</a></td><td><a href="https://www.goofish.com/" target="_blank" rel="noopener">闲　鱼</a></td><td><a href="https://www.pinduoduo.com/" target="_blank" rel="noopener">拼 多 多</a></td></tr>
-<tr><td><a href="https://www.gome.com.cn/" target="_blank" rel="noopener">国美在线</a></td><td><a href="https://www.vip.com/" target="_blank" rel="noopener">唯 品 会</a></td><td><a href="https://www.jd.com/" target="_blank" rel="noopener">京东商城</a></td><td><a href="https://www.jiuxian.com/" target="_blank" rel="noopener">酒 仙 网</a></td><td><a href="https://www.dangdang.com/" target="_blank" rel="noopener">当当网商城</a></td><td><a href="https://ju.taobao.com/" target="_blank" rel="noopener">聚 划 算</a></td></tr></table>
+<div id="main" class="main"><div id="maintop"><div id="right_1" class="right"><div id="quickbar"><a href="#sec_life" rel="noopener">生活服务</a><i>|</i><a href="#sec_fun" rel="noopener">娱乐休闲</a><i>|</i><a href="#sec_area" rel="noopener">各地导航</a><i>|</i><a href="#sec_other" rel="noopener">其他分类</a><i>|</i><a href="/go.html?url=https%3A%2F%2Fwww.gov.cn%2F" target="_blank" rel="nofollow noopener">政务服务</a><a href="javascript:void(0)" id="qh_sethome" title="把本站设为浏览器主页" rel="noopener">设置首页</a></div><div id="hotentry"><div id="hotandins"><div class="editset"><a id="editset" href="javascript:showhotsitearea()" rel="noopener">设置网址</a>您最常访问的网址<span id="hs_defentry" onclick="defshow_entry(2)" style="display:none"><input id="hs_defentry_input" type="checkbox" />默认显示</span></div><div id="hotsitearea1"><div class="hs_loading"></div></div><div id="s_interest"></div><div id="s_big_tag"></div><div id="hotandins_ts" style="display:none"></div></div><div id="hotsites"><div id="hotsite">
+<table class="sitelist" width=100%><tr class="slfr"><td><a href="/go.html?url=https%3A%2F%2Fwww.baidu.com%2F" target="_blank" rel="noopener">百度</a>&#8226;<a href="/go.html?url=http%3A%2F%2Fzhidao.baidu.com%2F" target="_blank" rel="noopener">知道</a></td><td><a href="/go.html?url=http%3A%2F%2Fwww.sina.com.cn%2F" target="_blank" rel="noopener">新浪</a>&#8226;<a href="/go.html?url=https%3A%2F%2Fweibo.com%2F" target="_blank" rel="noopener">微博</a></td><td><a href="/go.html?url=http%3A%2F%2Fwww.163.com%2F" target="_blank" rel="noopener">网易</a>&#8226;<a href="/go.html?url=http%3A%2F%2Femail.163.com%2F" target="_blank" rel="noopener">邮箱</a></td><td><a href="/go.html?url=http%3A%2F%2Fwww.qq.com%2F" target="_blank" rel="noopener">腾讯</a>&#8226;<a href="/go.html?url=http%3A%2F%2Fqzone.qq.com%2F" target="_blank" rel="noopener">空间</a></td><td><a href="/go.html?url=http%3A%2F%2Fwww.sohu.com%2F" target="_blank" rel="noopener">搜狐</a>&#8226;<a href="/go.html?url=http%3A%2F%2Fnews.sohu.com%2F" target="_blank" rel="noopener">新闻</a></td><td><a href="/go.html?url=http%3A%2F%2Fwww.ifeng.com%2F" target="_blank" rel="noopener">凤凰</a>&#8226;<a href="/go.html?url=https%3A%2F%2Fnews.ifeng.com%2Fmil%2F" target="_blank" rel="noopener">军事</a></td></tr>
+<tr><td><a href="/go.html?url=https%3A%2F%2Fwww.sogou.com%2F" target="_blank" id="hotsite_sogou" rel="noopener">搜　狗</a></td><td><a href="/go.html?url=http%3A%2F%2Fwww.people.com.cn%2F" target="_blank" rel="noopener">人 民 网</a></td><td><a href="/go.html?url=http%3A%2F%2Fwww.xinhuanet.com%2F" target="_blank" rel="noopener">新 华 网</a></td><td><a href="/go.html?url=https%3A%2F%2Fwww.zhihu.com%2F" target="_blank" rel="noopener">知　乎</a></td><td><a href="/go.html?url=https%3A%2F%2Fwww.cctv.com%2F" target="_blank" rel="noopener">CNTV</a></td><td><a href="/go.html?url=https%3A%2F%2Fwww.gov.cn%2F" target="_blank" rel="noopener">中国政府网</a></td></tr>
+<tr><td><a href="/go.html?url=https%3A%2F%2Fwww.autohome.com.cn%2F" target="_blank" rel="noopener">汽车之家</a></td><td><a href="/go.html?url=https%3A%2F%2Fwww.tmall.com%2F" target="_blank" rel="noopener">天　猫</a></td><td><a href="/go.html?url=https%3A%2F%2Fwww.taobao.com%2F" target="_blank" rel="noopener">淘 宝 网</a></td><td><a href="/go.html?url=https%3A%2F%2Fwww.youku.com%2F" target="_blank" rel="noopener">优 酷 网</a></td><td><a href="/go.html?url=https%3A%2F%2Fv.qq.com%2F" target="_blank" rel="noopener">腾讯视频</a></td><td><a href="/go.html?url=https%3A%2F%2Fwww.bilibili.com%2F" target="_blank" rel="noopener">哔哩哔哩</a></td></tr>
+<tr><td><a href="/go.html?url=http%3A%2F%2Fwww.renren.com%2F" target="_blank" rel="noopener">人 人 网</a></td><td><a href="/go.html?url=https%3A%2F%2Fwww.mogujie.com%2F" target="_blank" rel="noopener">蘑 菇 街</a></td><td><a href="/go.html?url=http%3A%2F%2Fwww.meilishuo.com%2F" target="_blank" rel="noopener">美 丽 说</a></td><td><a href="/go.html?url=https%3A%2F%2Fwww.xiaohongshu.com%2F" target="_blank" rel="noopener">小 红 书</a></td><td><a href="/go.html?url=https%3A%2F%2Fwww.pconline.com.cn%2F" target="_blank" rel="noopener">太平洋电脑</a></td><td><a href="/go.html?url=https%3A%2F%2Fwww.dewu.com%2F" target="_blank" rel="noopener">得　物</a></td></tr>
+<tr><td><a href="/go.html?url=https%3A%2F%2Fwww.smzdm.com%2F" target="_blank" rel="noopener">什么值得买</a></td><td><a href="/go.html?url=https%3A%2F%2Fwww.vmall.com%2F" target="_blank" rel="noopener">华为商城</a></td><td><a href="/go.html?url=https%3A%2F%2Fwww.ele.me%2F" target="_blank" rel="noopener">饿 了 么</a></td><td><a href="/go.html?url=https%3A%2F%2Fwww.eastmoney.com%2F" target="_blank" rel="noopener">东方财富</a></td><td><a href="/go.html?url=https%3A%2F%2F36kr.com%2F" target="_blank" rel="noopener">36 氪</a></td><td><a href="/go.html?url=https%3A%2F%2Fwww.cmbchina.com%2F" target="_blank" rel="noopener">招商银行</a></td></tr>
+<tr><td><a href="/go.html?url=https%3A%2F%2Fwww.amap.com%2F" target="_blank" rel="noopener">高德地图</a></td><td><a href="/go.html?url=https%3A%2F%2Fwww.mi.com%2F" target="_blank" rel="noopener">小米商城</a></td><td><a href="/go.html?url=https%3A%2F%2Fwww.58.com%2F" target="_blank" rel="noopener">58 同城</a></td><td><a href="/go.html?url=https%3A%2F%2Fwww.elong.com%2F" target="_blank" rel="noopener">艺龙酒店</a></td><td><a href="/go.html?url=https%3A%2F%2Fwww.qunar.com%2F" target="_blank" rel="noopener">去 哪 儿</a></td><td><a href="/go.html?url=https%3A%2F%2Fwww.icbc.com.cn%2F" target="_blank" rel="noopener">工商银行</a></td></tr>
+<tr><td><a href="/go.html?url=https%3A%2F%2Fwww.jd.com%2F" target="_blank" style="color:green;" rel="noopener">京东特卖</a></td><td><a href="/go.html?url=https%3A%2F%2Fwww.dianping.com%2F" target="_blank" rel="noopener">大众点评</a></td><td><a href="/go.html?url=https%3A%2F%2Fyou.163.com%2F" target="_blank" rel="noopener">网易严选</a></td><td><a href="/go.html?url=https%3A%2F%2Fwww.suning.com%2F" target="_blank" rel="noopener">苏宁易购</a></td><td><a href="/go.html?url=https%3A%2F%2Fwww.goofish.com%2F" target="_blank" rel="noopener">闲　鱼</a></td><td><a href="/go.html?url=https%3A%2F%2Fwww.pinduoduo.com%2F" target="_blank" rel="noopener">拼 多 多</a></td></tr>
+<tr><td><a href="/go.html?url=https%3A%2F%2Fwww.gome.com.cn%2F" target="_blank" rel="noopener">国美在线</a></td><td><a href="/go.html?url=https%3A%2F%2Fwww.vip.com%2F" target="_blank" rel="noopener">唯 品 会</a></td><td><a href="/go.html?url=https%3A%2F%2Fwww.jd.com%2F" target="_blank" rel="noopener">京东商城</a></td><td><a href="/go.html?url=https%3A%2F%2Fwww.jiuxian.com%2F" target="_blank" rel="noopener">酒 仙 网</a></td><td><a href="/go.html?url=https%3A%2F%2Fwww.dangdang.com%2F" target="_blank" rel="noopener">当当网商城</a></td><td><a href="/go.html?url=https%3A%2F%2Fju.taobao.com%2F" target="_blank" rel="noopener">聚 划 算</a></td></tr></table>
 </div></div>
 </div></div>
 
@@ -206,30 +222,30 @@ function gck(n){var a=document.cookie.match(new RegExp("(^| )"+n+"=([^;]*)(;|$)"
 <div id="cool"><h3 class="catetitle"><a href="yule/xiaoshuo.html" target="_blank" rel="noopener">小说</a><a href="yule/yeyou.html" target="_blank" rel="noopener">页游</a><a href="yule/yinyue.html" target="_blank" rel="noopener">音乐</a><a href="yule/shipin.html" target="_blank" rel="noopener">视频</a><a href="yule/youxi.html" target="_blank" rel="noopener">游戏</a><a href="static/gouwu.html" target="_blank" rel="noopener">购物</a><a href="yule/teleplay.html" target="_blank" rel="noopener">电视剧</a></h3>
 <ul class="catelist">
 <li class="catelitl"><a href="yule/xiaoshuo.html" target="_blank" rel="noopener">[小说]</a></li>
-<li><a href="http://www.xxsy.net/" target="_blank" rel="noopener">潇湘书院</a></li>
-<li><a href="http://www.zongheng.com" target="_blank" rel="noopener">纵横中文网</a></li>
-<li><a href="http://www.17k.com/" target="_blank" rel="noopener">17k小说</a></li>
-<li><a href="http://www.qidian.com/" target="_blank" rel="noopener">起点中文网</a></li>
-<li><a href="https://fanqienovel.com/" target="_blank" rel="noopener">番茄小说</a></li>
-<li><a href="http://www.jjwxc.net/" target="_blank" rel="noopener">晋江文学城</a></li>
+<li><a href="/go.html?url=http%3A%2F%2Fwww.xxsy.net%2F" target="_blank" rel="noopener">潇湘书院</a></li>
+<li><a href="/go.html?url=http%3A%2F%2Fwww.zongheng.com" target="_blank" rel="noopener">纵横中文网</a></li>
+<li><a href="/go.html?url=http%3A%2F%2Fwww.17k.com%2F" target="_blank" rel="noopener">17k小说</a></li>
+<li><a href="/go.html?url=http%3A%2F%2Fwww.qidian.com%2F" target="_blank" rel="noopener">起点中文网</a></li>
+<li><a href="/go.html?url=https%3A%2F%2Ffanqienovel.com%2F" target="_blank" rel="noopener">番茄小说</a></li>
+<li><a href="/go.html?url=http%3A%2F%2Fwww.jjwxc.net%2F" target="_blank" rel="noopener">晋江文学城</a></li>
 <li class="catemore"><a href="yule/xiaoshuo.html" target="_blank" rel="noopener">更多&raquo;</a></li></ul>
 <ul class="catelist">
 <li class="catelitl"><a href="yule/yeyou.html" target="_blank" rel="noopener">[页游]</a></li>
-<li><a href="https://www.37.com/" target="_blank" rel="noopener">37游戏</a></li>
-<li><a href="https://www.4399.com/" target="_blank" rel="noopener">4399小游戏</a></li>
-<li><a href="https://www.7k7k.com/" target="_blank" rel="noopener">7k7k小游戏</a></li>
-<li><a href="https://www.9377.com/" target="_blank" rel="noopener">9377游戏</a></li>
-<li><a href="https://www.tanwan.com/" target="_blank" rel="noopener">贪玩游戏</a></li>
-<li><a href="https://www.91wan.com/" target="_blank" rel="noopener">91wan</a></li>
+<li><a href="/go.html?url=https%3A%2F%2Fwww.37.com%2F" target="_blank" rel="noopener">37游戏</a></li>
+<li><a href="/go.html?url=https%3A%2F%2Fwww.4399.com%2F" target="_blank" rel="noopener">4399小游戏</a></li>
+<li><a href="/go.html?url=https%3A%2F%2Fwww.7k7k.com%2F" target="_blank" rel="noopener">7k7k小游戏</a></li>
+<li><a href="/go.html?url=https%3A%2F%2Fwww.9377.com%2F" target="_blank" rel="noopener">9377游戏</a></li>
+<li><a href="/go.html?url=https%3A%2F%2Fwww.tanwan.com%2F" target="_blank" rel="noopener">贪玩游戏</a></li>
+<li><a href="/go.html?url=https%3A%2F%2Fwww.91wan.com%2F" target="_blank" rel="noopener">91wan</a></li>
 <li class="catemore"><a href="yule/yeyou.html" target="_blank" rel="noopener">更多&raquo;</a></li></ul>
 <ul class="catelist">
 <li class="catelitl"><a href="yule/yinyue.html" target="_blank" rel="noopener">[音乐]</a></li>
-<li><a href="https://music.migu.cn/" target="_blank" rel="noopener">咪咕音乐</a></li>
-<li><a href="https://www.kuwo.cn/" target="_blank" rel="noopener">酷我音乐</a></li>
-<li><a href="https://www.ximalaya.com/" target="_blank" rel="noopener">喜马拉雅</a></li>
-<li><a href="https://music.163.com/" target="_blank" rel="noopener">网易云音乐</a></li>
-<li><a href="https://y.qq.com/" target="_blank" rel="noopener">QQ音乐</a></li>
-<li><a href="https://www.kugou.com/" target="_blank" rel="noopener">酷狗音乐</a></li>
+<li><a href="/go.html?url=https%3A%2F%2Fmusic.migu.cn%2F" target="_blank" rel="noopener">咪咕音乐</a></li>
+<li><a href="/go.html?url=https%3A%2F%2Fwww.kuwo.cn%2F" target="_blank" rel="noopener">酷我音乐</a></li>
+<li><a href="/go.html?url=https%3A%2F%2Fwww.ximalaya.com%2F" target="_blank" rel="noopener">喜马拉雅</a></li>
+<li><a href="/go.html?url=https%3A%2F%2Fmusic.163.com%2F" target="_blank" rel="noopener">网易云音乐</a></li>
+<li><a href="/go.html?url=https%3A%2F%2Fy.qq.com%2F" target="_blank" rel="noopener">QQ音乐</a></li>
+<li><a href="/go.html?url=https%3A%2F%2Fwww.kugou.com%2F" target="_blank" rel="noopener">酷狗音乐</a></li>
 <li class="catemore"><a href="yule/yinyue.html" target="_blank" rel="noopener">更多&raquo;</a></li></ul>
 <ul class="catelist">
 <li class="catelitl"><a href="yule/movie.html" target="_blank" rel="noopener">[影视]</a></li>
@@ -237,213 +253,213 @@ function gck(n){var a=document.cookie.match(new RegExp("(^| )"+n+"=([^;]*)(;|$)"
 <li><a href="yule/teleplay.html" target="_blank" rel="noopener">电视剧</a></li>
 <li><a href="yule/variety.html" target="_blank" rel="noopener">综艺</a></li>
 <li><a href="yule/comic.html" target="_blank" rel="noopener">动漫</a></li>
-<li><a href="https://www.bilibili.com/" target="_blank" rel="noopener">哔哩哔哩</a></li>
-<li><a href="https://movie.douban.com/" target="_blank" rel="noopener">豆瓣电影</a></li>
+<li><a href="/go.html?url=https%3A%2F%2Fwww.bilibili.com%2F" target="_blank" rel="noopener">哔哩哔哩</a></li>
+<li><a href="/go.html?url=https%3A%2F%2Fmovie.douban.com%2F" target="_blank" rel="noopener">豆瓣电影</a></li>
 <li class="catemore"><a href="yule/movie.html" target="_blank" rel="noopener">更多&raquo;</a></li></ul>
 <ul class="catelist">
 <li class="catelitl"><a href="yule/shipin.html" target="_blank" rel="noopener">[视频]</a></li>
-<li><a href="http://tv.sohu.com/" target="_blank" rel="noopener">搜狐视频</a></li>
-<li><a href="http://www.youku.com/" target="_blank" rel="noopener">优酷网</a></li>
-<li><a href="http://www.iqiyi.com/" target="_blank" rel="noopener">爱奇艺</a></li>
-<li><a href="https://v.qq.com/" target="_blank" rel="noopener">腾讯视频</a></li>
-<li><a href="https://www.ixigua.com/" target="_blank" rel="noopener">西瓜视频</a></li>
-<li><a href="https://www.mgtv.com/" target="_blank" rel="noopener">芒果TV</a></li>
+<li><a href="/go.html?url=http%3A%2F%2Ftv.sohu.com%2F" target="_blank" rel="noopener">搜狐视频</a></li>
+<li><a href="/go.html?url=http%3A%2F%2Fwww.youku.com%2F" target="_blank" rel="noopener">优酷网</a></li>
+<li><a href="/go.html?url=http%3A%2F%2Fwww.iqiyi.com%2F" target="_blank" rel="noopener">爱奇艺</a></li>
+<li><a href="/go.html?url=https%3A%2F%2Fv.qq.com%2F" target="_blank" rel="noopener">腾讯视频</a></li>
+<li><a href="/go.html?url=https%3A%2F%2Fwww.ixigua.com%2F" target="_blank" rel="noopener">西瓜视频</a></li>
+<li><a href="/go.html?url=https%3A%2F%2Fwww.mgtv.com%2F" target="_blank" rel="noopener">芒果TV</a></li>
 <li class="catemore"><a href="yule/shipin.html" target="_blank" rel="noopener">更多&raquo;</a></li></ul>
 <ul class="catelist">
 <li class="catelitl"><a href="yule/youxi.html" target="_blank" rel="noopener">[游戏]</a></li>
-<li><a href="http://www.5173.com" target="_blank" rel="noopener">5173</a></li>
-<li><a href="http://www.duowan.com/" target="_blank" rel="noopener">多玩游戏网</a></li>
-<li><a href="https://www.17173.com/" target="_blank" rel="noopener">17173</a></li>
-<li><a href="https://www.gamersky.com/" target="_blank" rel="noopener">游民星空</a></li>
-<li><a href="https://www.3dmgame.com/" target="_blank" rel="noopener">3DM游戏网</a></li>
-<li><a href="https://www.ali213.net/" target="_blank" rel="noopener">游侠网</a></li>
+<li><a href="/go.html?url=http%3A%2F%2Fwww.5173.com" target="_blank" rel="noopener">5173</a></li>
+<li><a href="/go.html?url=http%3A%2F%2Fwww.duowan.com%2F" target="_blank" rel="noopener">多玩游戏网</a></li>
+<li><a href="/go.html?url=https%3A%2F%2Fwww.17173.com%2F" target="_blank" rel="noopener">17173</a></li>
+<li><a href="/go.html?url=https%3A%2F%2Fwww.gamersky.com%2F" target="_blank" rel="noopener">游民星空</a></li>
+<li><a href="/go.html?url=https%3A%2F%2Fwww.3dmgame.com%2F" target="_blank" rel="noopener">3DM游戏网</a></li>
+<li><a href="/go.html?url=https%3A%2F%2Fwww.ali213.net%2F" target="_blank" rel="noopener">游侠网</a></li>
 <li class="catemore"><a href="yule/youxi.html" target="_blank" rel="noopener">更多&raquo;</a></li></ul>
 <ul class="catelist">
 <li class="catelitl"><a href="static/gouwu.html" target="_blank" rel="noopener">[购物]</a></li>
-<li><a href="http://www.dangdang.com" target="_blank" rel="noopener">当当网</a></li>
-<li><a href="http://www.vip.com" target="_blank" rel="noopener">唯品会</a></li>
-<li><a href="https://www.taobao.com/" target="_blank" rel="noopener">淘宝</a></li>
-<li><a href="http://www.gome.com.cn" target="_blank" rel="noopener">国美在线</a></li>
-<li><a href="https://www.pinduoduo.com/" target="_blank" rel="noopener">拼多多</a></li>
-<li><a href="https://www.tmall.com/" target="_blank" rel="noopener">天猫</a></li>
+<li><a href="/go.html?url=http%3A%2F%2Fwww.dangdang.com" target="_blank" rel="noopener">当当网</a></li>
+<li><a href="/go.html?url=http%3A%2F%2Fwww.vip.com" target="_blank" rel="noopener">唯品会</a></li>
+<li><a href="/go.html?url=https%3A%2F%2Fwww.taobao.com%2F" target="_blank" rel="noopener">淘宝</a></li>
+<li><a href="/go.html?url=http%3A%2F%2Fwww.gome.com.cn" target="_blank" rel="noopener">国美在线</a></li>
+<li><a href="/go.html?url=https%3A%2F%2Fwww.pinduoduo.com%2F" target="_blank" rel="noopener">拼多多</a></li>
+<li><a href="/go.html?url=https%3A%2F%2Fwww.tmall.com%2F" target="_blank" rel="noopener">天猫</a></li>
 <li class="catemore"><a href="static/gouwu.html" target="_blank" rel="noopener">更多&raquo;</a></li></ul>
 
-<h3 class="catetitle"><a href="yule/xinwen.html" target="_blank" rel="noopener">新闻</a><a href="yule/junshi.html" target="_blank" rel="noopener">军事</a><a href="yule/tiyu.html" target="_blank" rel="noopener">体育</a><a href="shwz/gupiao.html" target="_blank" rel="noopener">财经</a><a href="yule/youxi.html" target="_blank" rel="noopener">网游</a><a href="http://www.jd.com" target="_blank" rel="noopener">商城</a></h3>
+<h3 class="catetitle"><a href="yule/xinwen.html" target="_blank" rel="noopener">新闻</a><a href="yule/junshi.html" target="_blank" rel="noopener">军事</a><a href="yule/tiyu.html" target="_blank" rel="noopener">体育</a><a href="shwz/gupiao.html" target="_blank" rel="noopener">财经</a><a href="yule/youxi.html" target="_blank" rel="noopener">网游</a><a href="/go.html?url=http%3A%2F%2Fwww.jd.com" target="_blank" rel="noopener">商城</a></h3>
 <ul class="catelist">
 <li class="catelitl"><a href="yule/xinwen.html" target="_blank" rel="noopener">[新闻]</a></li>
-<li><a href="http://news.sina.com.cn/" target="_blank" rel="noopener">新浪新闻</a></li>
-<li><a href="http://news.sohu.com/" target="_blank" rel="noopener">搜狐新闻</a></li>
-<li><a href="http://news.163.com/" target="_blank" rel="noopener">网易新闻</a></li>
-<li><a href="http://news.ifeng.com/" target="_blank" rel="noopener">凤凰资讯</a></li>
-<li><a href="http://www.zaobao.com/" target="_blank" rel="noopener">联合早报</a></li>
-<li><a href="https://www.thepaper.cn/" target="_blank" rel="noopener">澎湃新闻</a></li>
+<li><a href="/go.html?url=http%3A%2F%2Fnews.sina.com.cn%2F" target="_blank" rel="noopener">新浪新闻</a></li>
+<li><a href="/go.html?url=http%3A%2F%2Fnews.sohu.com%2F" target="_blank" rel="noopener">搜狐新闻</a></li>
+<li><a href="/go.html?url=http%3A%2F%2Fnews.163.com%2F" target="_blank" rel="noopener">网易新闻</a></li>
+<li><a href="/go.html?url=http%3A%2F%2Fnews.ifeng.com%2F" target="_blank" rel="noopener">凤凰资讯</a></li>
+<li><a href="/go.html?url=http%3A%2F%2Fwww.zaobao.com%2F" target="_blank" rel="noopener">联合早报</a></li>
+<li><a href="/go.html?url=https%3A%2F%2Fwww.thepaper.cn%2F" target="_blank" rel="noopener">澎湃新闻</a></li>
 <li class="catemore"><a href="yule/xinwen.html" target="_blank" rel="noopener">更多&raquo;</a></li></ul>
 <ul class="catelist">
 <li class="catelitl"><a href="yule/junshi.html" target="_blank" rel="noopener">[军事]</a></li>
-<li><a href="http://military.china.com/zh_cn/" target="_blank" rel="noopener">中华网军事</a></li>
-<li><a href="http://www.miercn.com" target="_blank" rel="noopener">米尔军情网</a></li>
-<li><a href="http://news.ifeng.com/mil/" target="_blank" rel="noopener">凤凰军事</a></li>
-<li><a href="https://mil.news.sina.com.cn/" target="_blank" rel="noopener">新浪军事</a></li>
-<li><a href="https://mil.huanqiu.com/" target="_blank" rel="noopener">环球网军事</a></li>
-<li><a href="http://www.81.cn/" target="_blank" rel="noopener">中国军网</a></li>
+<li><a href="/go.html?url=http%3A%2F%2Fmilitary.china.com%2Fzh_cn%2F" target="_blank" rel="noopener">中华网军事</a></li>
+<li><a href="/go.html?url=http%3A%2F%2Fwww.miercn.com" target="_blank" rel="noopener">米尔军情网</a></li>
+<li><a href="/go.html?url=http%3A%2F%2Fnews.ifeng.com%2Fmil%2F" target="_blank" rel="noopener">凤凰军事</a></li>
+<li><a href="/go.html?url=https%3A%2F%2Fmil.news.sina.com.cn%2F" target="_blank" rel="noopener">新浪军事</a></li>
+<li><a href="/go.html?url=https%3A%2F%2Fmil.huanqiu.com%2F" target="_blank" rel="noopener">环球网军事</a></li>
+<li><a href="/go.html?url=http%3A%2F%2Fwww.81.cn%2F" target="_blank" rel="noopener">中国军网</a></li>
 <li class="catemore"><a href="yule/junshi.html" target="_blank" rel="noopener">更多&raquo;</a></li></ul>
 <ul class="catelist">
 <li class="catelitl"><a href="yule/tiyu.html" target="_blank" rel="noopener">[体育]</a></li>
-<li><a href="http://sports.sina.com.cn/" target="_blank" rel="noopener">新浪体育</a></li>
-<li><a href="http://sports.sohu.com/" target="_blank" rel="noopener">搜狐体育</a></li>
-<li><a href="http://china.nba.com/" target="_blank" rel="noopener">NBA中文网</a></li>
-<li><a href="http://sports.163.com/" target="_blank" rel="noopener">网易体育</a></li>
-<li><a href="http://sports.qq.com/" target="_blank" rel="noopener">腾讯体育</a></li>
-<li><a href="https://www.dongqiudi.com/" target="_blank" rel="noopener">懂球帝</a></li>
+<li><a href="/go.html?url=http%3A%2F%2Fsports.sina.com.cn%2F" target="_blank" rel="noopener">新浪体育</a></li>
+<li><a href="/go.html?url=http%3A%2F%2Fsports.sohu.com%2F" target="_blank" rel="noopener">搜狐体育</a></li>
+<li><a href="/go.html?url=http%3A%2F%2Fchina.nba.com%2F" target="_blank" rel="noopener">NBA中文网</a></li>
+<li><a href="/go.html?url=http%3A%2F%2Fsports.163.com%2F" target="_blank" rel="noopener">网易体育</a></li>
+<li><a href="/go.html?url=http%3A%2F%2Fsports.qq.com%2F" target="_blank" rel="noopener">腾讯体育</a></li>
+<li><a href="/go.html?url=https%3A%2F%2Fwww.dongqiudi.com%2F" target="_blank" rel="noopener">懂球帝</a></li>
 <li class="catemore"><a href="yule/tiyu.html" target="_blank" rel="noopener">更多&raquo;</a></li></ul>
 <ul class="catelist">
 <li class="catelitl"><a href="shwz/gupiao.html" target="_blank" rel="noopener">[财经]</a></li>
-<li><a href="http://www.hexun.com/" target="_blank" rel="noopener">和讯财经</a></li>
-<li><a href="http://www.eastmoney.com/" target="_blank" rel="noopener">东方财富</a></li>
-<li><a href="http://finance.sina.com.cn/" target="_blank" rel="noopener">新浪财经</a></li>
-<li><a href="http://business.sohu.com/" target="_blank" rel="noopener">搜狐财经</a></li>
-<li><a href="http://finance.ifeng.com/" target="_blank" rel="noopener">凤凰财经</a></li>
-<li><a href="https://www.10jqka.com.cn/" target="_blank" rel="noopener">同花顺</a></li>
+<li><a href="/go.html?url=http%3A%2F%2Fwww.hexun.com%2F" target="_blank" rel="noopener">和讯财经</a></li>
+<li><a href="/go.html?url=http%3A%2F%2Fwww.eastmoney.com%2F" target="_blank" rel="noopener">东方财富</a></li>
+<li><a href="/go.html?url=http%3A%2F%2Ffinance.sina.com.cn%2F" target="_blank" rel="noopener">新浪财经</a></li>
+<li><a href="/go.html?url=http%3A%2F%2Fbusiness.sohu.com%2F" target="_blank" rel="noopener">搜狐财经</a></li>
+<li><a href="/go.html?url=http%3A%2F%2Ffinance.ifeng.com%2F" target="_blank" rel="noopener">凤凰财经</a></li>
+<li><a href="/go.html?url=https%3A%2F%2Fwww.10jqka.com.cn%2F" target="_blank" rel="noopener">同花顺</a></li>
 <li class="catemore"><a href="shwz/gupiao.html" target="_blank" rel="noopener">更多&raquo;</a></li></ul>
 <ul class="catelist">
 <li class="catelitl"><a href="yule/youxi.html" target="_blank" rel="noopener">[网游]</a></li>
-<li><a href="http://lol.qq.com/" target="_blank" rel="noopener">英雄联盟</a></li>
-<li><a href="http://cf.qq.com/" target="_blank" rel="noopener">穿越火线</a></li>
-<li><a href="http://dnf.qq.com/" target="_blank" rel="noopener">地下城与勇士</a></li>
-<li><a href="http://www.5173.com/" target="_blank" rel="noopener">5173</a></li>
-<li><a href="https://www.9game.cn/" target="_blank" rel="noopener">九游</a></li>
-<li><a href="https://www.17173.com/" target="_blank" rel="noopener">17173</a></li>
+<li><a href="/go.html?url=http%3A%2F%2Flol.qq.com%2F" target="_blank" rel="noopener">英雄联盟</a></li>
+<li><a href="/go.html?url=http%3A%2F%2Fcf.qq.com%2F" target="_blank" rel="noopener">穿越火线</a></li>
+<li><a href="/go.html?url=http%3A%2F%2Fdnf.qq.com%2F" target="_blank" rel="noopener">地下城与勇士</a></li>
+<li><a href="/go.html?url=http%3A%2F%2Fwww.5173.com%2F" target="_blank" rel="noopener">5173</a></li>
+<li><a href="/go.html?url=https%3A%2F%2Fwww.9game.cn%2F" target="_blank" rel="noopener">九游</a></li>
+<li><a href="/go.html?url=https%3A%2F%2Fwww.17173.com%2F" target="_blank" rel="noopener">17173</a></li>
 <li class="catemore"><a href="yule/youxi.html" target="_blank" rel="noopener">更多&raquo;</a></li></ul>
 <ul class="catelist">
 <li class="catelitl"><a href="static/tmall.html" target="_blank" rel="noopener">[商城]</a></li>
-<li><a href="http://www.jd.com/" target="_blank" rel="noopener">京东商城</a></li>
-<li><a href="http://www.dangdang.com" target="_blank" rel="noopener">当当网商城</a></li>
-<li><a href="http://www.suning.com/" target="_blank" rel="noopener">苏宁易购</a></li>
-<li><a href="https://www.dewu.com/" target="_blank" rel="noopener">得物</a></li>
-<li><a href="https://you.163.com/" target="_blank" rel="noopener">网易严选</a></li>
-<li><a href="https://www.tmall.com/" target="_blank" rel="noopener">天猫</a></li>
+<li><a href="/go.html?url=http%3A%2F%2Fwww.jd.com%2F" target="_blank" rel="noopener">京东商城</a></li>
+<li><a href="/go.html?url=http%3A%2F%2Fwww.dangdang.com" target="_blank" rel="noopener">当当网商城</a></li>
+<li><a href="/go.html?url=http%3A%2F%2Fwww.suning.com%2F" target="_blank" rel="noopener">苏宁易购</a></li>
+<li><a href="/go.html?url=https%3A%2F%2Fwww.dewu.com%2F" target="_blank" rel="noopener">得物</a></li>
+<li><a href="/go.html?url=https%3A%2F%2Fyou.163.com%2F" target="_blank" rel="noopener">网易严选</a></li>
+<li><a href="/go.html?url=https%3A%2F%2Fwww.tmall.com%2F" target="_blank" rel="noopener">天猫</a></li>
 <li class="catemore"><a href="static/tmall.html" target="_blank" rel="noopener">更多&raquo;</a></li></ul>
 
 <h3 class="catetitle"><a href="static/tuangou.html" target="_blank" rel="noopener">团购</a><a href="qita/youxiang.html" target="_blank" rel="noopener">邮箱</a><a href="shwz/zhaopin.html" target="_blank" rel="noopener">招聘</a><a href="yule/shequ.html" target="_blank" rel="noopener">社区</a><a href="yule/jiaoyou.html" target="_blank" rel="noopener">交友</a><a href="shwz/nvxing.html" target="_blank" rel="noopener">女性</a></h3>
 <ul class="catelist">
 <li class="catelitl"><a href="static/tuangou.html" target="_blank" rel="noopener">[团购]</a></li>
-<li><a href="https://www.meituan.com/" target="_blank" rel="noopener">美团网</a></li>
-<li><a href="https://ju.taobao.com/" target="_blank" rel="noopener">聚划算</a></li>
-<li><a href="https://www.koubei.com/" target="_blank" rel="noopener">口碑</a></li>
-<li><a href="https://www.dianping.com/" target="_blank" rel="noopener">大众点评</a></li>
-<li><a href="https://www.ele.me/" target="_blank" rel="noopener">饿了么</a></li>
-<li><a href="https://www.ctrip.com/" target="_blank" rel="noopener">携程</a></li>
+<li><a href="/go.html?url=https%3A%2F%2Fwww.meituan.com%2F" target="_blank" rel="noopener">美团网</a></li>
+<li><a href="/go.html?url=https%3A%2F%2Fju.taobao.com%2F" target="_blank" rel="noopener">聚划算</a></li>
+<li><a href="/go.html?url=https%3A%2F%2Fwww.koubei.com%2F" target="_blank" rel="noopener">口碑</a></li>
+<li><a href="/go.html?url=https%3A%2F%2Fwww.dianping.com%2F" target="_blank" rel="noopener">大众点评</a></li>
+<li><a href="/go.html?url=https%3A%2F%2Fwww.ele.me%2F" target="_blank" rel="noopener">饿了么</a></li>
+<li><a href="/go.html?url=https%3A%2F%2Fwww.ctrip.com%2F" target="_blank" rel="noopener">携程</a></li>
 <li class="catemore"><a href="static/tuangou.html" target="_blank" rel="noopener">更多&raquo;</a></li></ul>
 <ul class="catelist">
 <li class="catelitl"><a href="qita/youxiang.html" target="_blank" rel="noopener">[邮箱]</a></li>
-<li><a href="http://mail.163.com/" target="_blank" rel="noopener">163邮箱</a></li>
-<li><a href="http://www.126.com/" target="_blank" rel="noopener">126邮箱</a></li>
-<li><a href="http://mail.sina.com.cn/" target="_blank" rel="noopener">新浪邮箱</a></li>
-<li><a href="http://mail.qq.com/" target="_blank" rel="noopener">QQ邮箱</a></li>
-<li><a href="https://mail.aliyun.com/" target="_blank" rel="noopener">阿里邮箱</a></li>
-<li><a href="https://outlook.live.com/" target="_blank" rel="noopener">Outlook</a></li>
+<li><a href="/go.html?url=http%3A%2F%2Fmail.163.com%2F" target="_blank" rel="noopener">163邮箱</a></li>
+<li><a href="/go.html?url=http%3A%2F%2Fwww.126.com%2F" target="_blank" rel="noopener">126邮箱</a></li>
+<li><a href="/go.html?url=http%3A%2F%2Fmail.sina.com.cn%2F" target="_blank" rel="noopener">新浪邮箱</a></li>
+<li><a href="/go.html?url=http%3A%2F%2Fmail.qq.com%2F" target="_blank" rel="noopener">QQ邮箱</a></li>
+<li><a href="/go.html?url=https%3A%2F%2Fmail.aliyun.com%2F" target="_blank" rel="noopener">阿里邮箱</a></li>
+<li><a href="/go.html?url=https%3A%2F%2Foutlook.live.com%2F" target="_blank" rel="noopener">Outlook</a></li>
 <li class="catemore"><a href="qita/youxiang.html" target="_blank" rel="noopener">更多&raquo;</a></li></ul>
 <ul class="catelist">
 <li class="catelitl"><a href="shwz/zhaopin.html" target="_blank" rel="noopener">[招聘]</a></li>
-<li><a href="http://www.zhaopin.com" target="_blank" rel="noopener">智联招聘</a></li>
-<li><a href="https://www.lagou.com/" target="_blank" rel="noopener">拉勾</a></li>
-<li><a href="http://www.51job.com/" target="_blank" rel="noopener">前程无忧</a></li>
-<li><a href="https://www.liepin.com/" target="_blank" rel="noopener">猎聘</a></li>
-<li><a href="https://www.zhipin.com/" target="_blank" rel="noopener">BOSS直聘</a></li>
-<li><a href="https://jobs.58.com/" target="_blank" rel="noopener">58同城招聘</a></li>
+<li><a href="/go.html?url=http%3A%2F%2Fwww.zhaopin.com" target="_blank" rel="noopener">智联招聘</a></li>
+<li><a href="/go.html?url=https%3A%2F%2Fwww.lagou.com%2F" target="_blank" rel="noopener">拉勾</a></li>
+<li><a href="/go.html?url=http%3A%2F%2Fwww.51job.com%2F" target="_blank" rel="noopener">前程无忧</a></li>
+<li><a href="/go.html?url=https%3A%2F%2Fwww.liepin.com%2F" target="_blank" rel="noopener">猎聘</a></li>
+<li><a href="/go.html?url=https%3A%2F%2Fwww.zhipin.com%2F" target="_blank" rel="noopener">BOSS直聘</a></li>
+<li><a href="/go.html?url=https%3A%2F%2Fjobs.58.com%2F" target="_blank" rel="noopener">58同城招聘</a></li>
 <li class="catemore"><a href="shwz/zhaopin.html" target="_blank" rel="noopener">更多&raquo;</a></li></ul>
 <ul class="catelist">
 <li class="catelitl"><a href="yule/shequ.html" target="_blank" rel="noopener">[社区]</a></li>
-<li><a href="http://qzone.qq.com/" target="_blank" rel="noopener">QQ空间</a></li>
-<li><a href="https://weibo.com/" target="_blank" rel="noopener">新浪微博</a></li>
-<li><a href="http://tieba.baidu.com/" target="_blank" rel="noopener">百度贴吧</a></li>
-<li><a href="https://www.zhihu.com/" target="_blank" rel="noopener">知乎</a></li>
-<li><a href="https://www.douban.com/" target="_blank" rel="noopener">豆瓣</a></li>
-<li><a href="https://bbs.hupu.com/" target="_blank" rel="noopener">虎扑社区</a></li>
+<li><a href="/go.html?url=http%3A%2F%2Fqzone.qq.com%2F" target="_blank" rel="noopener">QQ空间</a></li>
+<li><a href="/go.html?url=https%3A%2F%2Fweibo.com%2F" target="_blank" rel="noopener">新浪微博</a></li>
+<li><a href="/go.html?url=http%3A%2F%2Ftieba.baidu.com%2F" target="_blank" rel="noopener">百度贴吧</a></li>
+<li><a href="/go.html?url=https%3A%2F%2Fwww.zhihu.com%2F" target="_blank" rel="noopener">知乎</a></li>
+<li><a href="/go.html?url=https%3A%2F%2Fwww.douban.com%2F" target="_blank" rel="noopener">豆瓣</a></li>
+<li><a href="/go.html?url=https%3A%2F%2Fbbs.hupu.com%2F" target="_blank" rel="noopener">虎扑社区</a></li>
 <li class="catemore"><a href="yule/shequ.html" target="_blank" rel="noopener">更多&raquo;</a></li></ul>
 <ul class="catelist">
 <li class="catelitl"><a href="yule/jiaoyou.html" target="_blank" rel="noopener">[交友]</a></li>
-<li><a href="http://www.zhenai.com/" target="_blank" rel="noopener">珍爱婚恋网</a></li>
-<li><a href="http://www.jiayuan.com/" target="_blank" rel="noopener">世纪佳缘</a></li>
-<li><a href="http://www.baihe.com/" target="_blank" rel="noopener">百合网</a></li>
-<li><a href="https://tantanapp.com/" target="_blank" rel="noopener">探探</a></li>
-<li><a href="https://www.soulapp.cn/" target="_blank" rel="noopener">Soul</a></li>
-<li><a href="https://www.immomo.com/" target="_blank" rel="noopener">陌陌</a></li>
+<li><a href="/go.html?url=http%3A%2F%2Fwww.zhenai.com%2F" target="_blank" rel="noopener">珍爱婚恋网</a></li>
+<li><a href="/go.html?url=http%3A%2F%2Fwww.jiayuan.com%2F" target="_blank" rel="noopener">世纪佳缘</a></li>
+<li><a href="/go.html?url=http%3A%2F%2Fwww.baihe.com%2F" target="_blank" rel="noopener">百合网</a></li>
+<li><a href="/go.html?url=https%3A%2F%2Ftantanapp.com%2F" target="_blank" rel="noopener">探探</a></li>
+<li><a href="/go.html?url=https%3A%2F%2Fwww.soulapp.cn%2F" target="_blank" rel="noopener">Soul</a></li>
+<li><a href="/go.html?url=https%3A%2F%2Fwww.immomo.com%2F" target="_blank" rel="noopener">陌陌</a></li>
 <li class="catemore"><a href="yule/jiaoyou.html" target="_blank" rel="noopener">更多&raquo;</a></li></ul>
 <ul class="catelist">
 <li class="catelitl"><a href="shwz/nvxing.html" target="_blank" rel="noopener">[女性]</a></li>
-<li><a href="http://www.rayli.com.cn/" target="_blank" rel="noopener">瑞丽女性网</a></li>
-<li><a href="https://www.mogujie.com/" target="_blank" rel="noopener">蘑菇街</a></li>
-<li><a href="http://www.meilishuo.com/" target="_blank" rel="noopener">美丽说</a></li>
-<li><a href="https://lady.163.com/" target="_blank" rel="noopener">网易女人</a></li>
-<li><a href="https://www.xiaohongshu.com/" target="_blank" rel="noopener">小红书</a></li>
-<li><a href="https://www.mama.cn/" target="_blank" rel="noopener">妈妈网</a></li>
+<li><a href="/go.html?url=http%3A%2F%2Fwww.rayli.com.cn%2F" target="_blank" rel="noopener">瑞丽女性网</a></li>
+<li><a href="/go.html?url=https%3A%2F%2Fwww.mogujie.com%2F" target="_blank" rel="noopener">蘑菇街</a></li>
+<li><a href="/go.html?url=http%3A%2F%2Fwww.meilishuo.com%2F" target="_blank" rel="noopener">美丽说</a></li>
+<li><a href="/go.html?url=https%3A%2F%2Flady.163.com%2F" target="_blank" rel="noopener">网易女人</a></li>
+<li><a href="/go.html?url=https%3A%2F%2Fwww.xiaohongshu.com%2F" target="_blank" rel="noopener">小红书</a></li>
+<li><a href="/go.html?url=https%3A%2F%2Fwww.mama.cn%2F" target="_blank" rel="noopener">妈妈网</a></li>
 <li class="catemore"><a href="shwz/nvxing.html" target="_blank" rel="noopener">更多&raquo;</a></li></ul>
 
 <h3 class="catetitle"><a href="shwz/lvyou.html" target="_blank" rel="noopener">旅游</a><a href="shwz/yinhang.html" target="_blank" rel="noopener">银行</a><a href="shwz/chaxun.html" target="_blank" rel="noopener">生活</a><a href="qita/diannao.html" target="_blank" rel="noopener">电脑</a><a href="shwz/shouji.html" target="_blank" rel="noopener">手机</a><a href="static/zhekou.html" target="_blank" rel="noopener">折扣</a></h3>
 <ul class="catelist">
 <li class="catelitl"><a href="shwz/lvyou.html" target="_blank" rel="noopener">[旅游]</a></li>
-<li><a href="http://www.tieyou.com/" target="_blank" rel="noopener">铁友网</a></li>
-<li><a href="http://www.elong.com" target="_blank" rel="noopener">艺龙酒店</a></li>
-<li><a href="http://www.mangocity.com/" target="_blank" rel="noopener">芒果旅行网</a></li>
-<li><a href="http://www.ly.com" target="_blank" rel="noopener">同程网</a></li>
-<li><a href="https://www.ctrip.com/" target="_blank" rel="noopener">携程旅行</a></li>
-<li><a href="https://www.mafengwo.cn/" target="_blank" rel="noopener">马蜂窝</a></li>
+<li><a href="/go.html?url=http%3A%2F%2Fwww.tieyou.com%2F" target="_blank" rel="noopener">铁友网</a></li>
+<li><a href="/go.html?url=http%3A%2F%2Fwww.elong.com" target="_blank" rel="noopener">艺龙酒店</a></li>
+<li><a href="/go.html?url=http%3A%2F%2Fwww.mangocity.com%2F" target="_blank" rel="noopener">芒果旅行网</a></li>
+<li><a href="/go.html?url=http%3A%2F%2Fwww.ly.com" target="_blank" rel="noopener">同程网</a></li>
+<li><a href="/go.html?url=https%3A%2F%2Fwww.ctrip.com%2F" target="_blank" rel="noopener">携程旅行</a></li>
+<li><a href="/go.html?url=https%3A%2F%2Fwww.mafengwo.cn%2F" target="_blank" rel="noopener">马蜂窝</a></li>
 <li class="catemore"><a href="shwz/lvyou.html" target="_blank" rel="noopener">更多&raquo;</a></li></ul>
 <ul class="catelist">
 <li class="catelitl"><a href="shwz/yinhang.html" target="_blank" rel="noopener">[银行]</a></li>
-<li><a href="http://www.icbc.com.cn/" target="_blank" rel="noopener">工商银行</a></li>
-<li><a href="http://www.abchina.com/" target="_blank" rel="noopener">农业银行</a></li>
-<li><a href="http://www.ccb.com/" target="_blank" rel="noopener">建设银行</a></li>
-<li><a href="http://www.boc.cn/" target="_blank" rel="noopener">中国银行</a></li>
-<li><a href="http://www.cmbchina.com/" target="_blank" rel="noopener">招商银行</a></li>
-<li><a href="https://www.cmbc.com.cn/" target="_blank" rel="noopener">民生银行</a></li>
+<li><a href="/go.html?url=http%3A%2F%2Fwww.icbc.com.cn%2F" target="_blank" rel="noopener">工商银行</a></li>
+<li><a href="/go.html?url=http%3A%2F%2Fwww.abchina.com%2F" target="_blank" rel="noopener">农业银行</a></li>
+<li><a href="/go.html?url=http%3A%2F%2Fwww.ccb.com%2F" target="_blank" rel="noopener">建设银行</a></li>
+<li><a href="/go.html?url=http%3A%2F%2Fwww.boc.cn%2F" target="_blank" rel="noopener">中国银行</a></li>
+<li><a href="/go.html?url=http%3A%2F%2Fwww.cmbchina.com%2F" target="_blank" rel="noopener">招商银行</a></li>
+<li><a href="/go.html?url=https%3A%2F%2Fwww.cmbc.com.cn%2F" target="_blank" rel="noopener">民生银行</a></li>
 <li class="catemore"><a href="shwz/yinhang.html" target="_blank" rel="noopener">更多&raquo;</a></li></ul>
 <ul class="catelist">
 <li class="catelitl"><a href="shwz/chaxun.html" target="_blank" rel="noopener">[生活]</a></li>
-<li><a href="https://www.ke.com/" target="_blank" rel="noopener">贝壳找房</a></li>
-<li><a href="https://www.dxy.com/" target="_blank" rel="noopener">丁香医生</a></li>
-<li><a href="http://www.58.com/" target="_blank" rel="noopener">58同城</a></li>
-<li><a href="https://www.daojia.com/" target="_blank" rel="noopener">天鹅到家</a></li>
-<li><a href="https://www.haodf.com/" target="_blank" rel="noopener">好大夫在线</a></li>
-<li><a href="http://www.111.com.cn/" target="_blank" rel="noopener">壹药网</a></li>
+<li><a href="/go.html?url=https%3A%2F%2Fwww.ke.com%2F" target="_blank" rel="noopener">贝壳找房</a></li>
+<li><a href="/go.html?url=https%3A%2F%2Fwww.dxy.com%2F" target="_blank" rel="noopener">丁香医生</a></li>
+<li><a href="/go.html?url=http%3A%2F%2Fwww.58.com%2F" target="_blank" rel="noopener">58同城</a></li>
+<li><a href="/go.html?url=https%3A%2F%2Fwww.daojia.com%2F" target="_blank" rel="noopener">天鹅到家</a></li>
+<li><a href="/go.html?url=https%3A%2F%2Fwww.haodf.com%2F" target="_blank" rel="noopener">好大夫在线</a></li>
+<li><a href="/go.html?url=http%3A%2F%2Fwww.111.com.cn%2F" target="_blank" rel="noopener">壹药网</a></li>
 <li class="catemore"><a href="shwz/chaxun.html" target="_blank" rel="noopener">更多&raquo;</a></li></ul>
 <ul class="catelist">
 <li class="catelitl"><a href="shwz/qiche.html" target="_blank" rel="noopener">[汽车]</a></li>
-<li><a href="http://www.bitauto.com/" target="_blank" rel="noopener">易车网</a></li>
-<li><a href="http://www.autohome.com.cn/" target="_blank" rel="noopener">汽车之家</a></li>
-<li><a href="http://www.cheshi.com/" target="_blank" rel="noopener">网上车市</a></li>
-<li><a href="http://www.pcauto.com.cn/" target="_blank" rel="noopener">太平洋汽车</a></li>
-<li><a href="http://auto.qq.com/" target="_blank" rel="noopener">腾讯汽车</a></li>
-<li><a href="https://www.dongchedi.com/" target="_blank" rel="noopener">懂车帝</a></li>
+<li><a href="/go.html?url=http%3A%2F%2Fwww.bitauto.com%2F" target="_blank" rel="noopener">易车网</a></li>
+<li><a href="/go.html?url=http%3A%2F%2Fwww.autohome.com.cn%2F" target="_blank" rel="noopener">汽车之家</a></li>
+<li><a href="/go.html?url=http%3A%2F%2Fwww.cheshi.com%2F" target="_blank" rel="noopener">网上车市</a></li>
+<li><a href="/go.html?url=http%3A%2F%2Fwww.pcauto.com.cn%2F" target="_blank" rel="noopener">太平洋汽车</a></li>
+<li><a href="/go.html?url=http%3A%2F%2Fauto.qq.com%2F" target="_blank" rel="noopener">腾讯汽车</a></li>
+<li><a href="/go.html?url=https%3A%2F%2Fwww.dongchedi.com%2F" target="_blank" rel="noopener">懂车帝</a></li>
 <li class="catemore"><a href="shwz/qiche.html" target="_blank" rel="noopener">更多&raquo;</a></li>
 </ul>
 <ul class="catelist">
 <li class="catelitl"><a href="qita/diannao.html" target="_blank" rel="noopener">[电脑]</a></li>
-<li><a href="http://www.pconline.com.cn/" target="_blank" rel="noopener">太平洋电脑</a></li>
-<li><a href="http://www.zol.com.cn/" target="_blank" rel="noopener">中关村在线</a></li>
-<li><a href="https://www.mydrivers.com/" target="_blank" rel="noopener">快科技</a></li>
-<li><a href="http://www.apple.com.cn/" target="_blank" rel="noopener">苹果Apple</a></li>
-<li><a href="https://www.microsoft.com/zh-cn/" target="_blank" rel="noopener">微软中国</a></li>
-<li><a href="https://www.ithome.com/" target="_blank" rel="noopener">IT之家</a></li>
+<li><a href="/go.html?url=http%3A%2F%2Fwww.pconline.com.cn%2F" target="_blank" rel="noopener">太平洋电脑</a></li>
+<li><a href="/go.html?url=http%3A%2F%2Fwww.zol.com.cn%2F" target="_blank" rel="noopener">中关村在线</a></li>
+<li><a href="/go.html?url=https%3A%2F%2Fwww.mydrivers.com%2F" target="_blank" rel="noopener">快科技</a></li>
+<li><a href="/go.html?url=http%3A%2F%2Fwww.apple.com.cn%2F" target="_blank" rel="noopener">苹果Apple</a></li>
+<li><a href="/go.html?url=https%3A%2F%2Fwww.microsoft.com%2Fzh-cn%2F" target="_blank" rel="noopener">微软中国</a></li>
+<li><a href="/go.html?url=https%3A%2F%2Fwww.ithome.com%2F" target="_blank" rel="noopener">IT之家</a></li>
 <li class="catemore"><a href="qita/diannao.html" target="_blank" rel="noopener">更多&raquo;</a></li></ul>
 <ul class="catelist">
 <li class="catelitl"><a href="shwz/shouji.html" target="_blank" rel="noopener">[手机]</a></li>
-<li><a href="https://www.hihonor.com/cn/" target="_blank" rel="noopener">荣耀</a></li>
-<li><a href="http://mobile.sina.com.cn/" target="_blank" rel="noopener">新浪手机</a></li>
-<li><a href="http://mobile.pconline.com.cn/" target="_blank" rel="noopener">太平洋手机</a></li>
-<li><a href="http://www.mi.com" target="_blank" rel="noopener">小米手机</a></li>
-<li><a href="http://www.vmall.com" target="_blank" rel="noopener">华为手机</a></li>
-<li><a href="https://www.cnmo.com/" target="_blank" rel="noopener">手机中国</a></li>
+<li><a href="/go.html?url=https%3A%2F%2Fwww.hihonor.com%2Fcn%2F" target="_blank" rel="noopener">荣耀</a></li>
+<li><a href="/go.html?url=http%3A%2F%2Fmobile.sina.com.cn%2F" target="_blank" rel="noopener">新浪手机</a></li>
+<li><a href="/go.html?url=http%3A%2F%2Fmobile.pconline.com.cn%2F" target="_blank" rel="noopener">太平洋手机</a></li>
+<li><a href="/go.html?url=http%3A%2F%2Fwww.mi.com" target="_blank" rel="noopener">小米手机</a></li>
+<li><a href="/go.html?url=http%3A%2F%2Fwww.vmall.com" target="_blank" rel="noopener">华为手机</a></li>
+<li><a href="/go.html?url=https%3A%2F%2Fwww.cnmo.com%2F" target="_blank" rel="noopener">手机中国</a></li>
 <li class="catemore"><a href="shwz/shouji.html" target="_blank" rel="noopener">更多&raquo;</a></li></ul>
 <ul class="catelist">
 <li class="catelitl"><a href="qita/quzhan.html" target="_blank" rel="noopener">[酷站]</a></li>
-<li><a href="https://jandan.net/" target="_blank" rel="noopener">煎蛋</a></li>
-<li><a href="https://www.huxiu.com/" target="_blank" rel="noopener">虎嗅</a></li>
-<li><a href="https://www.zcool.com.cn/" target="_blank" rel="noopener">站酷</a></li>
-<li><a href="http://www.guokr.com/" target="_blank" rel="noopener">果壳网</a></li>
-<li><a href="https://sspai.com/" target="_blank" rel="noopener">少数派</a></li>
-<li><a href="https://www.ifanr.com/" target="_blank" rel="noopener">爱范儿</a></li>
+<li><a href="/go.html?url=https%3A%2F%2Fjandan.net%2F" target="_blank" rel="noopener">煎蛋</a></li>
+<li><a href="/go.html?url=https%3A%2F%2Fwww.huxiu.com%2F" target="_blank" rel="noopener">虎嗅</a></li>
+<li><a href="/go.html?url=https%3A%2F%2Fwww.zcool.com.cn%2F" target="_blank" rel="noopener">站酷</a></li>
+<li><a href="/go.html?url=http%3A%2F%2Fwww.guokr.com%2F" target="_blank" rel="noopener">果壳网</a></li>
+<li><a href="/go.html?url=https%3A%2F%2Fsspai.com%2F" target="_blank" rel="noopener">少数派</a></li>
+<li><a href="/go.html?url=https%3A%2F%2Fwww.ifanr.com%2F" target="_blank" rel="noopener">爱范儿</a></li>
 <li class="catemore"><a href="qita/quzhan.html" target="_blank" rel="noopener">更多&raquo;</a></li></ul></div></div>
 
 

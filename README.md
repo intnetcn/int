@@ -158,3 +158,14 @@ php -r "echo password_hash('新密码', PASSWORD_BCRYPT), PHP_EOL;"
 ---
 
 意见反馈：<https://49.net.cn/qita/liuyan.html>　·　Copyright © 天衍网
+
+---
+
+## 2026-12 现状修订（本 README 上方部分为历史说明，与此处冲突时以本处为准）
+
+- **留言板不再用 PHP**：`phply/` 整个目录已从仓库移除，`qita/liuyan.html` 改为 **giscus**（GitHub Discussions 驱动）。上方关于 `liuyan.php`、`admin_pwd_hash`、`messages.jsonl`、`rate.json`、`sessions.json` 的内容全部作废。
+- **根目录 `.htaccess` 已移除**：GitHub Pages 不读它，却会被公开下载（实测 200 可下载全文），属于无效暴露，已删除。安全头改由 Pages/CDN 默认策略承担。
+- **新增**：`.nojekyll`、`404.html`；`robots.txt` 删除 `Disallow: /phply/`；`sitemap.xml` 补 `diqu/`、`tools/` 两条（248 条）。
+- **内链**：486 处写死的 `http://49.net.cn/` 改为站内根路径 `/`；搜索表单由已失效的 `so.ie.sogou.com` 改为 `https://www.sogou.com/web`。
+- **首页搜索条**：整条固定宽度，输入框 487px + 间距 10 + 按钮 132 = 655px，不随窗口拉伸。
+- 备案号：页脚 `#ft_icp` 仍为空占位，待定。
