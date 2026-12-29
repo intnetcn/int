@@ -2,8 +2,8 @@
 
 > 一个不用数据库、不用构建、拷进任何虚拟主机就能跑的纯静态网址导航站。
 
-- **在线访问**：<https://49.net.cn/>
-- **关于本站**：<https://49.net.cn/about.html>
+- **在线访问**：<https://h.xz.cn/>
+- **关于本站**：<https://h.xz.cn/about.html>
 - **当前版本**：v2.3 已修版（2026-12-18）
 - **体积**：386 个文件，约 7.1 MB，其中 247 个 HTML 页面、13 个 JS、9 个 CSS、110 张图片
 - **依赖**：无。可选的 PHP 仅用于留言板
@@ -47,7 +47,7 @@
 ├── about.html              关于我们
 ├── favicon.ico
 ├── .htaccess               Apache 配置：安全头 / gzip / 缓存 / 禁止目录列表
-├── CNAME                   GitHub Pages 自定义域名：49.net.cn
+├── CNAME                   GitHub Pages 自定义域名：h.xz.cn
 ├── css/                    首页皮肤（skin_.css、gouwu.css）
 ├── cssn/                   通用样式：搜索切换、背景音乐、自适应、内页模板、移动端
 ├── jsn/                    脚本：搜索切换、搜索联想、内页导航、万年历、星座、设置首页、背景音乐
@@ -81,7 +81,7 @@ php -S localhost:8080
 
 **GitHub Pages（当前线上方式）**
 
-仓库 `main` 分支根目录即站点根目录，`CNAME` 已指向 `49.net.cn`，推送后自动构建。注意 Pages 只托管静态文件，不执行 PHP，`.htaccess` 也不生效。
+仓库 `main` 分支根目录即站点根目录，`CNAME` 已指向 `h.xz.cn`，推送后自动构建。注意 Pages 只托管静态文件，不执行 PHP，`.htaccess` 也不生效。
 
 **传统虚拟主机 / 服务器（Apache）**
 
@@ -157,7 +157,7 @@ php -r "echo password_hash('新密码', PASSWORD_BCRYPT), PHP_EOL;"
 
 ---
 
-意见反馈：<https://49.net.cn/qita/liuyan.html>　·　Copyright © 天衍网
+意见反馈：<https://h.xz.cn/qita/liuyan.html>　·　Copyright © 天衍网
 
 ---
 
@@ -166,6 +166,6 @@ php -r "echo password_hash('新密码', PASSWORD_BCRYPT), PHP_EOL;"
 - **留言板不再用 PHP**：`phply/` 整个目录已从仓库移除，`qita/liuyan.html` 改为 **giscus**（GitHub Discussions 驱动）。上方关于 `liuyan.php`、`admin_pwd_hash`、`messages.jsonl`、`rate.json`、`sessions.json` 的内容全部作废。
 - **根目录 `.htaccess` 已移除**：GitHub Pages 不读它，却会被公开下载（实测 200 可下载全文），属于无效暴露，已删除。安全头改由 Pages/CDN 默认策略承担。
 - **新增**：`.nojekyll`、`404.html`；`robots.txt` 删除 `Disallow: /phply/`；`sitemap.xml` 补 `diqu/`、`tools/` 两条（248 条）。
-- **内链**：486 处写死的 `http://49.net.cn/` 改为站内根路径 `/`；搜索表单由已失效的 `so.ie.sogou.com` 改为 `https://www.sogou.com/web`。
+- **内链**：486 处写死的旧域绝对链接改为站内根路径 `/`；搜索表单由已失效的 `so.ie.sogou.com` 改为 `https://www.sogou.com/web`。
 - **首页搜索条**：整条固定宽度，输入框 487px + 间距 10 + 按钮 132 = 655px，不随窗口拉伸。
 - 备案号：页脚 `#ft_icp` 仍为空占位，待定。

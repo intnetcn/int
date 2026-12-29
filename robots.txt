@@ -5,4 +5,4 @@ Allow: /
 Disallow: /go.html
 
 # 站点地图
-Sitemap: https://49.net.cn/sitemap.xml
+Sitemap: https://h.xz.cn/sitemap.xml
